@@ -60,8 +60,15 @@ def layers_to_vector(layers, name="icon"):
             out.append("  </path>\n")
             continue
         if t == "path":
-            out.append('  <path android:pathData="%s" android:fillColor="%s"/>\n'
-                       % (L["d"], _alpha(L.get("fill", "#FFFFFF"), L.get("opacity", 1))))
+            stroke = L.get("stroke")
+            if stroke:
+                out.append('  <path android:pathData="%s" android:fillColor="%s"'
+                           ' android:strokeColor="%s" android:strokeWidth="%s"/>\n'
+                           % (L["d"], _alpha(L.get("fill", "#00000000"), L.get("opacity", 0)),
+                              stroke, L.get("stroke_width", 2)))
+            else:
+                out.append('  <path android:pathData="%s" android:fillColor="%s"/>\n'
+                           % (L["d"], _alpha(L.get("fill", "#FFFFFF"), L.get("opacity", 1))))
             continue
         if t == "gpath":
             out.append(open_g + '  <path android:pathData="%s">\n' % L["d"])

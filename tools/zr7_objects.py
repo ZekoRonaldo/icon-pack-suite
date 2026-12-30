@@ -301,6 +301,13 @@ def headphones():
             body(rrect(72, 60, 88, 86, 7), "#FFFFFF", "#DDE4F1")]
 
 
+def seven_ring():
+    return [shadow(circle(54, 54, 30)), body(circle(54, 54, 30), "#FFFFFF", "#DDE4F1"),
+            {"type": "path", "d": circle(54, 54, 21), "fill": "#00000000", "opacity": 0,
+             "stroke": "#5C7CF0", "stroke_width": 3},
+            flat("M48,42 L68,54 L48,66 Z", "#5C7CF0", 0.95)]
+
+
 BUILDERS.update({
     "facebook": facebook, "firefox": firefox,
     "contacts": contacts, "karaoke": mic,
@@ -394,8 +401,7 @@ BUILDERS.update({
     "claude": lambda: starburst(8, 10, 32, 6),
     "tiktok": note, "amazon": bag, "sandbox": cube, "scores": screen_bars,
     "engine": turbo, "dolby": two_d, "themedicons": palette,
-    "seven": lambda: [shadow(circle(54, 54, 30)), body(circle(54, 54, 30), "#FFFFFF", "#DDE4F1"),
-                      flat("M48,42 L68,54 L48,66 Z", "#5C7CF0", 0.95)],
+    "seven": seven_ring,
 })
 
 
@@ -458,6 +464,13 @@ def cups():
             body(rrect(72, 58, 90, 88, 8), "#FFFFFF", "#DCE4F1")]
 
 
+def seven_ring():
+    return [shadow(circle(54, 54, 30)), body(circle(54, 54, 30), "#FFFFFF", "#DDE4F1"),
+            {"type": "path", "d": circle(54, 54, 21), "fill": "#00000000", "opacity": 0,
+             "stroke": "#5C7CF0", "stroke_width": 3},
+            flat("M48,42 L68,54 L48,66 Z", "#5C7CF0", 0.95)]
+
+
 def loop8():
     d = ("M34,54 A12,12 0 1,1 58,54 A12,12 0 1,1 34,54 Z "
          "M50,54 A12,12 0 1,1 74,54 A12,12 0 1,1 50,54 Z")
@@ -475,10 +488,12 @@ def remote_full():
 
 
 def person_waves():
-    return [shadow(circle(46, 44, 13)), body(circle(46, 44, 13), "#FFFFFF", "#DCE4F1"),
-            body("M26,84 C26,66 66,66 66,84 Z", "#FFFFFF", "#DCE4F1"),
-            {"type": "blur", "d": "M72,40 A14,14 0 0,1 72,56", "fill": "#FFFFFF", "opacity": 0.85, "sigma": 1.6},
-            {"type": "blur", "d": "M78,32 A24,24 0 0,1 78,64", "fill": "#FFFFFF", "opacity": 0.6, "sigma": 1.8}]
+    return [shadow(circle(44, 42, 12)), body(circle(44, 42, 12), "#FFFFFF", "#DCE4F1"),
+            body("M24,84 C24,64 64,64 64,84 Z", "#FFFFFF", "#DCE4F1"),
+            {"type": "path", "d": "M70,36 A12,12 0 0,1 70,54", "fill": "#00000000", "opacity": 0,
+             "stroke": "#FFFFFF", "stroke_width": 3},
+            {"type": "path", "d": "M78,28 A22,22 0 0,1 78,62", "fill": "#00000000", "opacity": 0,
+             "stroke": "#FFFFFF", "stroke_width": 3}]
 
 
 BUILDERS.update({"game": pad, "soundcore": cups, "oneui": loop8,
@@ -572,10 +587,12 @@ BUILDERS.update({"akbon": phone_gear, "detector": radar, "tra": list_rows,
 
 
 def cups_bold():
-    return [body("M24,64 A30,30 0 0,1 84,64", "#FFFFFF", "#DCE4F1"),
-            {"type": "blur", "d": "M24,64 A30,30 0 0,1 84,64", "fill": "#FFFFFF", "opacity": 0.95, "sigma": 3.6},
-            body(rrect(14, 56, 36, 90, 9), "#FFFFFF", "#D6DEEE"),
-            body(rrect(72, 56, 94, 90, 9), "#FFFFFF", "#D6DEEE")]
+    band = "M24,68 A30,30 0 0,1 84,68 L84,76 A30,30 0 0,0 24,76 Z"
+    return [body(band, "#FFFFFF", "#D8E0EE"),
+            body(rrect(12, 54, 36, 92, 10), "#FFFFFF", "#C9D3E4"),
+            body(rrect(72, 54, 96, 92, 10), "#FFFFFF", "#C9D3E4"),
+            flat(rrect(17, 60, 31, 86, 6), "#FFFFFF", 0.55),
+            flat(rrect(77, 60, 91, 86, 6), "#FFFFFF", 0.55)]
 
 
 def two_d_bold():
@@ -588,10 +605,10 @@ def two_d_bold():
 def radar_bold():
     b = circle(54, 54, 30)
     return [shadow(b), body(b, "#FFFFFF", "#DDE4F1"),
-            {"type": "path", "d": circle(54, 54, 22), "fill": "#5C7CF0", "opacity": 0.22},
-            {"type": "path", "d": circle(54, 54, 13), "fill": "#5C7CF0", "opacity": 0.30},
-            flat("M54,54 L54,24 A30,30 0 0,1 80,40 Z", "#5C7CF0", 0.45),
-            flat(circle(54, 54, 4.5), "#3E5BC0", 0.95)]
+            flat(circle(54, 54, 22), "#5C7CF0", 0.30),
+            flat(circle(54, 54, 13), "#5C7CF0", 0.42),
+            flat("M54,54 L54,24 A30,30 0 0,1 80,40 Z", "#3E5BC0", 0.55),
+            flat(circle(54, 54, 4.5), "#2C3F86", 0.95)]
 
 
 def phone_cog():
@@ -616,3 +633,92 @@ def stack_lines():
 BUILDERS.update({"soundcore": cups_bold, "dolby": two_d_bold, "detector": radar_bold,
                  "akbon": phone_cog, "zerolog": stack_lines,
                  "instinct": lambda: starburst(4, 10, 34, 7)})
+
+
+def playstore_big():
+    """Play prism, larger, four brand colours, with a lit edge."""
+    tri = "M28,20 L82,54 L28,88 Z"
+    return [shadow(tri, 0.34, 3.0, 3.0),
+            flat("M28,20 L58,44 L28,54 Z", "#00D2FF"),
+            flat("M28,54 L58,64 L28,88 Z", "#00F076"),
+            flat("M58,44 L82,54 L58,64 Z", "#FF3D00"),
+            flat("M28,20 L46,40 L38,54 L28,54 Z", "#FFD400", 0.95),
+            {"type": "blur", "d": "M28,20 L58,44 L58,52 L28,30 Z", "fill": "#FFFFFF",
+             "opacity": 0.35, "sigma": 2.0}]
+
+
+def chatgpt_knot():
+    out = ring_flower(6, 13, 20)
+    out = [shadow(circle(54, 54, 30))] + out
+    out.append({"type": "blur", "d": circle(54, 54, 12), "fill": "#10A37F", "opacity": 0.55, "sigma": 3.0})
+    return out
+
+
+def claude_mark():
+    out = starburst(8, 10, 32, 7)
+    out = [shadow(circle(54, 54, 20), 0.26, 2.2, 2.0, "#7A3A1E")] + out
+    for i, L in enumerate(out):
+        if L.get("fill") == "#FFFFFF":
+            out[i] = dict(L, fill="#FFF1EA")
+    return out
+
+
+def contacts_card():
+    c = rrect(20, 24, 88, 84, 9)
+    return [shadow(c), body(c, "#FFFFFF", "#DCE4F1"),
+            flat(rrect(20, 24, 88, 40, 9), "#4C7DF0", 0.95),
+            flat(circle(54, 58, 11), "#4C7DF0", 0.95),
+            flat("M38,80 C38,68 70,68 70,80 Z", "#4C7DF0", 0.95)]
+
+
+def calculator_dark():
+    b = rrect(24, 18, 84, 90, 10)
+    out = [shadow(b), body(b, "#3A4458", "#1D2432"),
+           flat(rrect(31, 26, 77, 44, 4), "#9FD8C0", 0.95)]
+    for r in range(2):
+        for c in range(4):
+            col = "#F0A020" if c == 3 else "#5E6B82"
+            out.append(flat(rrect(32 + c * 13, 52 + r * 14, 41 + c * 13, 62 + r * 14, 3), col, 0.95))
+    return out
+
+
+def calendar_red():
+    p = rrect(22, 24, 86, 86, 9)
+    out = [shadow(p), body(p, "#FFFFFF", "#E4E8F0"),
+           flat(rrect(22, 24, 86, 42, 9), "#E8453C", 0.97),
+           flat(rrect(36, 18, 42, 30, 2.5), "#B9C1D0"), flat(rrect(66, 18, 72, 30, 2.5), "#B9C1D0"),
+           flat(circle(54, 62, 13), "#E8453C", 0.95),
+           flat("M48,62 L53,67 L61,57", "#FFFFFF", 0.0)]
+    return out
+
+
+def cube_violet():
+    top = "M54,20 L84,38 L54,56 L24,38 Z"
+    left = "M24,38 L54,56 L54,90 L24,72 Z"
+    right = "M84,38 L54,56 L54,90 L84,72 Z"
+    return [shadow(top, 0.3, 2.8, 2.6), body(top, "#E9E2FF", "#B9A6FF"),
+            body(left, "#8E74F0", "#5B44C8"), body(right, "#B9A6FF", "#7E63E8")]
+
+
+def engine_orange():
+    b = circle(54, 54, 29)
+    blades = [bar(54, 40, 7, 18, 0), bar(54, 68, 7, 18, 0), bar(40, 54, 18, 7, 0), bar(68, 54, 18, 7, 0)]
+    out = [shadow(b), body(b, "#FFC98A", "#E0701A")]
+    for L in blades:
+        out.append({"type": "path", "d": L["d"], "fill": "#8A3A08", "opacity": 0.45,
+                    "transform": L["transform"]})
+    out.append(flat(circle(54, 54, 9), "#FFE7C4", 0.95))
+    return out
+
+
+def key_gold():
+    return [shadow(circle(40, 52, 17)),
+            body(circle(40, 52, 17), "#FFE9A8", "#E0A22A"),
+            flat(circle(40, 52, 6.5), "#8A5C08", 0.9),
+            body("M56,48 L88,48 L88,56 L80,56 L80,64 L72,64 L72,56 L56,56 Z", "#FFD966", "#D9992A")]
+
+
+BUILDERS.update({"playstore": playstore_big, "chatgpt": chatgpt_knot,
+                 "contacts": contacts_card, "calculator": calculator_dark,
+                 "calendar": calendar_red, "sandbox": cube_violet, "engine": engine_orange,
+                 "authenticator": key_gold})
