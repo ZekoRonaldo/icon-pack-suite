@@ -49,6 +49,11 @@ android {
             applicationId = "com.ZeronePacks.ZR7edition.acrylic"
             resValue("string", "pack_name", "Acrylic")
         }
+        create("zr7pack") {
+            dimension = "style"
+            applicationId = "com.ZeronePacks.ZR7edition.zr7pack"
+            resValue("string", "pack_name", "ZR7PACK")
+        }
         create("tonal") {
             dimension = "style"
             applicationId = "com.ZeronePacks.ZR7edition.tonal"

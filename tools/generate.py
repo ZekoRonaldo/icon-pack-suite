@@ -192,6 +192,28 @@ def compose_art(icon, out_svg):
                         % (L["d"], L.get("fill", "#000000"), L.get("opacity", 0.3),
                            L.get("dy", 4), gi))
             gi += 1
+        elif kind == "glass":
+            gi += 1
+            defs.append('<linearGradient id="g%d" x1="0" y1="0" x2="0" y2="1">'
+                        '<stop offset="0" stop-color="#FFFFFF" stop-opacity="%s"/>'
+                        '<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>'
+                        % (gi, L.get("sheen", 0.30)))
+            body.append('<rect x="0" y="0" width="108" height="%s" fill="url(#g%d)"/>'
+                        % (L.get("sheen_h", 60), gi))
+            gi += 1
+            defs.append('<linearGradient id="g%d" x1="0" y1="0" x2="1" y2="1">'
+                        '<stop offset="0" stop-color="#FFFFFF" stop-opacity="%s"/>'
+                        '<stop offset="1" stop-color="#FFFFFF" stop-opacity="%s"/></linearGradient>'
+                        % (gi, L.get("rim_tl", 0.33), L.get("rim_br", 0.08)))
+            body.append('<rect x="1.6" y="1.6" width="104.8" height="104.8" rx="%s" fill="none" '
+                        'stroke="url(#g%d)" stroke-width="2"/>' % (L.get("radius", 24), gi))
+            gi += 1
+            defs.append('<linearGradient id="g%d" x1="0" y1="0" x2="0" y2="1">'
+                        '<stop offset="0" stop-color="#000000" stop-opacity="0"/>'
+                        '<stop offset="1" stop-color="#000000" stop-opacity="%s"/></linearGradient>'
+                        % (gi, L.get("inner", 0.16)))
+            body.append('<rect x="2" y="88" width="104" height="18" fill="url(#g%d)"/>' % gi)
+            gi += 1
         elif kind == "spec":
             defs.append('<filter id="soft%d" x="-40%%" y="-40%%" width="180%%" height="180%%">'
                         '<feGaussianBlur stdDeviation="%s"/></filter>' % (gi, L.get("sigma", 4)))
