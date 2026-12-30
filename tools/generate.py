@@ -15,10 +15,11 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "tools", "data", "icons.json")
+PACK = "orchard"
+DATA = os.path.join(ROOT, "tools", "data", "orchard.json")
 GLYPHS = os.path.join(ROOT, "tools", "glyphs")
-RES = os.path.join(ROOT, "app", "src", "main", "res")
-ASSETS = os.path.join(ROOT, "app", "src", "main", "assets")
+RES = os.path.join(ROOT, "app", "src", "orchard", "res")
+ASSETS = os.path.join(ROOT, "app", "src", "orchard", "assets")
 DOCS = os.path.join(ROOT, "docs")
 
 CANVAS = 108
@@ -109,14 +110,14 @@ def vector(path_data, color=None, gradient=None, stroke=None, stroke_width=None,
 GLASS = "M30,50a24,24 0 1,0 48,0a24,24 0 1,0 -48,0"
 
 
-def scaled_glyph(d, color, size=GLYPH_SIZE, alpha=None, glass=None):
+def scaled_glyph(d, color, size=GLYPH_SIZE, alpha=None, glass=None, glass_color="#FFFFFF"):
     """Glyph on a translucent glass disc: two layers, which is what gives the set depth."""
     scale = size / 24.0
     tx = (CANVAS - size) / 2.0
     glass_layer = ""
     if glass:
-        glass_layer = (' <path android:pathData="%s" android:fillColor="#FFFFFF"'
-                       ' android:fillAlpha="%s" />' % (GLASS, glass))
+        glass_layer = (' <path android:pathData="%s" android:fillColor="%s"'
+                       ' android:fillAlpha="%s" />' % (GLASS, glass_color, glass))
     inner = ('<vector xmlns:android="http://schemas.android.com/apk/res/android"'
              ' android:width="%ddp" android:height="%ddp"'
              ' android:viewportWidth="%d" android:viewportHeight="%d">'
@@ -215,11 +216,17 @@ def write_fallback_pngs(out_dir):
 
 
 def main():
-    global fallback
-    fallback = "tile"
+    global fallback, PACK, DATA, RES, ASSETS
+    fallback = "none"
     for arg in sys.argv[1:]:
         if arg.startswith("--fallback="):
             fallback = arg.split("=", 1)[1]
+        elif arg.startswith("--pack="):
+            PACK = arg.split("=", 1)[1]
+            DATA = os.path.join(ROOT, "tools", "data", "%s.json" % PACK)
+            # each style pack owns its own flavour source set
+            RES = os.path.join(ROOT, "app", "src", PACK, "res")
+            ASSETS = os.path.join(ROOT, "app", "src", PACK, "assets")
     if fallback not in ("tile", "none"):
         print("unknown fallback mode: %s" % fallback)
         return 2
@@ -250,7 +257,8 @@ def main():
         top, bottom = icon["palette"]
         write(os.path.join(drawable_dir, "%s_bg.xml" % name),
               vector("M0,0h108v108h-108z", gradient=(top, bottom),
-                     extra=[("M-30,122a84,84 0 1,0 168,0a84,84 0 1,0 -168,0", "#FFFFFF", "0.07")]))
+                     extra=[("M-30,122a84,84 0 1,0 168,0a84,84 0 1,0 -168,0",
+                             icon.get("glassColor", "#FFFFFF"), icon.get("fieldAlpha", "0.07"))]))
         write(os.path.join(drawable_dir, "%s_gloss.xml" % name),
               vector("M0,0h108v108h-108z", gradient=("#59FFFFFF", "#00FFFFFF")))
         if icon.get("dynamicCalendar"):
@@ -279,7 +287,9 @@ def main():
                  ("clock_second", "0", "360")], "clock_face"))
         else:
             write(os.path.join(drawable_dir, "%s_fg.xml" % name),
-                  scaled_glyph(d, icon["glyphColor"], size=gsize, glass="0.14"))
+                  scaled_glyph(d, icon["glyphColor"], size=gsize,
+                               glass=icon.get("glassAlpha", "0.14"),
+                               glass_color=icon.get("glassColor", "#FFFFFF")))
         write(os.path.join(drawable_dir, "%s_mono.xml" % name),
               scaled_glyph(d, "#000000"))
         if icon.get("probe"):

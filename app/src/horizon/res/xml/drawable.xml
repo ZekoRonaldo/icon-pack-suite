@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <category title="Probe" />
+    <item drawable="settings" />
+    <item drawable="camera" />
+    <item drawable="phone" />
+    <item drawable="messages" />
+    <item drawable="brave" />
+    <item drawable="termux" />
+    <item drawable="notely" />
+    <item drawable="tvremote" />
+    <item drawable="instinct" />
+    <item drawable="chatgpt" />
+    <item drawable="claude" />
+    <item drawable="poweramp" />
+</resources>

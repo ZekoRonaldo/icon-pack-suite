@@ -1,0 +1,215 @@
+{
+ "pack": "horizon",
+ "note": "Horizon round 1: same twelve apps as Orchard, One UI treatment (soft colour field, bold rounded glyph).",
+ "icons": [
+  {
+   "name": "settings",
+   "label": "Settings",
+   "glyph": "settings.svg",
+   "glyphColor": "#1F3A5C",
+   "palette": [
+    "#EDF2FA",
+    "#D3E0F2"
+   ],
+   "probe": true,
+   "components": [
+    "com.android.settings/.Settings"
+   ],
+   "glassColor": "#1F3A5C",
+   "glassAlpha": "0.0",
+   "fieldAlpha": "0.05"
+  },
+  {
+   "name": "camera",
+   "label": "Camera",
+   "glyph": "camera.svg",
+   "glyphColor": "#1C2027",
+   "palette": [
+    "#F1F3F6",
+    "#DBDFE7"
+   ],
+   "probe": true,
+   "components": [
+    "com.android.camera/.Camera"
+   ],
+   "glassColor": "#1C2027",
+   "glassAlpha": "0.0",
+   "fieldAlpha": "0.05"
+  },
+  {
+   "name": "phone",
+   "label": "Phone",
+   "glyph": "mdi_phone.svg",
+   "glyphColor": "#0F5E33",
+   "palette": [
+    "#E8F8ED",
+    "#CBEBD7"
+   ],
+   "probe": true,
+   "components": [
+    "com.android.dialer/.main.impl.MainActivity"
+   ],
+   "glassColor": "#0F5E33",
+   "glassAlpha": "0.0",
+   "fieldAlpha": "0.05"
+  },
+  {
+   "name": "messages",
+   "label": "Messages",
+   "glyph": "chat.svg",
+   "glyphColor": "#14488F",
+   "palette": [
+    "#E9F2FD",
+    "#CFE1FA"
+   ],
+   "probe": true,
+   "components": [
+    "com.android.messaging/.ui.conversationlist.ConversationListActivity"
+   ],
+   "glassColor": "#14488F",
+   "glassAlpha": "0.0",
+   "fieldAlpha": "0.05"
+  },
+  {
+   "name": "brave",
+   "label": "Brave",
+   "glyph": "mdi_compass.svg",
+   "glyphColor": "#8E3708",
+   "palette": [
+    "#FFF1E5",
+    "#F9DCC6"
+   ],
+   "probe": true,
+   "components": [
+    "com.brave.browser/com.google.android.apps.chrome.Main"
+   ],
+   "glassColor": "#8E3708",
+   "glassAlpha": "0.0",
+   "fieldAlpha": "0.05"
+  },
+  {
+   "name": "termux",
+   "label": "Termux",
+   "glyph": "terminal.svg",
+   "glyphColor": "#12161C",
+   "palette": [
+    "#EFF1F5",
+    "#D9DDE6"
+   ],
+   "probe": true,
+   "components": [
+    "com.termux/.app.TermuxActivity"
+   ],
+   "glassColor": "#12161C",
+   "glassAlpha": "0.0",
+   "fieldAlpha": "0.05"
+  },
+  {
+   "name": "notely",
+   "label": "Notely",
+   "glyph": "mdi_note-text.svg",
+   "glyphColor": "#7E5206",
+   "palette": [
+    "#FFF7E2",
+    "#F6E6BE"
+   ],
+   "probe": true,
+   "components": [
+    "com.example.notely/.MainActivity"
+   ],
+   "glyphSize": 60,
+   "glassColor": "#7E5206",
+   "glassAlpha": "0.0",
+   "fieldAlpha": "0.05"
+  },
+  {
+   "name": "tvremote",
+   "label": "TV Remote",
+   "glyph": "mdi_remote.svg",
+   "glyphColor": "#36217F",
+   "palette": [
+    "#F0EDFF",
+    "#DCD3FA"
+   ],
+   "probe": true,
+   "components": [
+    "com.personal.samsungirremote/.MainActivity"
+   ],
+   "glyphSize": 62,
+   "glassColor": "#36217F",
+   "glassAlpha": "0.0",
+   "fieldAlpha": "0.05"
+  },
+  {
+   "name": "instinct",
+   "label": "Instinct",
+   "glyph": "mdi_creation.svg",
+   "glyphColor": "#1D2070",
+   "palette": [
+    "#ECEDFF",
+    "#D4D6FA"
+   ],
+   "probe": true,
+   "components": [
+    "co.instinct.mobile/.MainActivity"
+   ],
+   "glyphSize": 60,
+   "glassColor": "#1D2070",
+   "glassAlpha": "0.0",
+   "fieldAlpha": "0.05"
+  },
+  {
+   "name": "chatgpt",
+   "label": "ChatGPT",
+   "glyph": "mdi_chat-processing.svg",
+   "glyphColor": "#07564C",
+   "palette": [
+    "#E6F7F4",
+    "#C9EDE6"
+   ],
+   "probe": true,
+   "components": [
+    "com.openai.chatgpt/.MainActivity"
+   ],
+   "glassColor": "#07564C",
+   "glassAlpha": "0.0",
+   "fieldAlpha": "0.05"
+  },
+  {
+   "name": "claude",
+   "label": "Claude",
+   "glyph": "mdi_asterisk.svg",
+   "glyphColor": "#83380F",
+   "palette": [
+    "#FCEFE9",
+    "#F4DACC"
+   ],
+   "probe": true,
+   "components": [
+    "com.anthropic.claude/.mainactivity.MainActivity"
+   ],
+   "glyphSize": 66,
+   "glassColor": "#83380F",
+   "glassAlpha": "0.0",
+   "fieldAlpha": "0.05"
+  },
+  {
+   "name": "poweramp",
+   "label": "Poweramp",
+   "glyph": "mdi_equalizer.svg",
+   "glyphColor": "#8A0C25",
+   "palette": [
+    "#FFEEF1",
+    "#FAD4DA"
+   ],
+   "probe": true,
+   "components": [
+    "com.maxmpz.audioplayer/.standard_adaptive"
+   ],
+   "glyphSize": 62,
+   "glassColor": "#8A0C25",
+   "glassAlpha": "0.0",
+   "fieldAlpha": "0.05"
+  }
+ ]
+}
