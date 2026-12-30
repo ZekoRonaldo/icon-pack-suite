@@ -1,0 +1,334 @@
+#!/usr/bin/env python3
+"""Deterministic icon pipeline.
+
+Takes tools/glyphs/*.svg plus tools/data/icons.json and emits every Android asset the
+pack needs: adaptive icon XML, background/foreground/monochrome layers, appfilter.xml,
+drawable.xml, the in-app icon index and the coverage report.
+
+Adding an icon or a style is a data change. The script fails on duplicate components,
+missing glyphs or drawables, and unsupported SVG features.
+"""
+import json
+import os
+import re
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "tools", "data", "icons.json")
+GLYPHS = os.path.join(ROOT, "tools", "glyphs")
+RES = os.path.join(ROOT, "app", "src", "main", "res")
+ASSETS = os.path.join(ROOT, "app", "src", "main", "assets")
+DOCS = os.path.join(ROOT, "docs")
+
+CANVAS = 108
+SAFE = 66
+GLYPH_SIZE = 58
+
+errors = []
+
+
+def fail(msg):
+    errors.append(msg)
+
+
+def read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+UNSUPPORTED = ["<circle", "<rect", "<ellipse", "<line", "<polygon", "<polyline",
+               "<g", "<use", "<text", "transform=", "linearGradient", "radialGradient", "<image"]
+
+
+def glyph_path_data(svg_path):
+    """Return the single pathData string for a glyph, or record why it cannot be used."""
+    if not os.path.exists(svg_path):
+        fail("missing glyph: %s" % svg_path)
+        return None
+    raw = read(svg_path)
+    for token in UNSUPPORTED:
+        if token in raw:
+            fail("unsupported SVG feature %r in %s" % (token, os.path.basename(svg_path)))
+            return None
+    ds = re.findall(r'<path[^>]*\sd="([^"]+)"', raw)
+    if not ds:
+        fail("no <path d=...> in %s" % os.path.basename(svg_path))
+        return None
+    kept = []
+    for d in ds:
+        norm = d.replace(",", " ").replace(" ", "").lower()
+        # drop the full-viewport backing rectangle Material icons ship
+        if norm.startswith("m00h24v24h0") or norm.startswith("m0024v240"):
+            continue
+        kept.append(d.strip())
+    if not kept:
+        fail("glyph %s contains only a backing rectangle" % os.path.basename(svg_path))
+        return None
+    return " ".join(kept)
+
+
+def vector(path_data, color=None, gradient=None, stroke=None, stroke_width=None):
+    parts = ['<?xml version="1.0" encoding="utf-8"?>',
+             '<vector xmlns:android="http://schemas.android.com/apk/res/android"',
+             '    xmlns:aapt="http://schemas.android.com/aapt"',
+             '    android:width="%ddp" android:height="%ddp"' % (CANVAS, CANVAS),
+             '    android:viewportWidth="%d" android:viewportHeight="%d">' % (CANVAS, CANVAS)]
+    attrs = ['android:pathData="%s"' % path_data]
+    if gradient:
+        parts.append('  <path android:pathData="%s">' % path_data)
+        parts.append('    <aapt:attr name="android:fillColor">')
+        parts.append('      <gradient android:type="linear" android:startX="0" android:startY="0"'
+                     ' android:endX="0" android:endY="%d"' % CANVAS)
+        parts.append('          android:startColor="%s" android:endColor="%s" />' % (gradient[0], gradient[1]))
+        parts.append('    </aapt:attr>')
+        parts.append('  </path>')
+    elif stroke:
+        attrs += ['android:strokeColor="%s"' % stroke,
+                  'android:strokeWidth="%s"' % stroke_width,
+                  'android:strokeLineCap="round"',
+                  'android:strokeLineJoin="round"',
+                  'android:fillColor="#00000000"']
+        parts.append('  <path %s />' % " ".join(attrs))
+    else:
+        attrs.append('android:fillColor="%s"' % color)
+        parts.append('  <path %s />' % " ".join(attrs))
+    parts.append('</vector>')
+    return "\n".join(parts) + "\n"
+
+
+def scaled_glyph(d, color, size=GLYPH_SIZE, alpha=None):
+    scale = size / 24.0
+    tx = (CANVAS - size) / 2.0
+    inner = ('<vector xmlns:android="http://schemas.android.com/apk/res/android"'
+             ' android:width="%ddp" android:height="%ddp"'
+             ' android:viewportWidth="%d" android:viewportHeight="%d">'
+             ' <group android:scaleX="%.6f" android:scaleY="%.6f"'
+             ' android:translateX="%.4f" android:translateY="%.4f">'
+             ' <path android:pathData="%s" android:fillColor="%s"%s />'
+             ' </group> </vector>')
+    fill_alpha = ' android:fillAlpha="%s"' % alpha if alpha is not None else ""
+    return inner % (CANVAS, CANVAS, CANVAS, CANVAS, scale, scale, tx, tx, d, color, fill_alpha)
+
+
+# --- numerals for the dynamic calendar test -------------------------------------------------
+SEG = {
+    "a": ((0.18, 0.08), (0.82, 0.08)),
+    "b": ((0.82, 0.08), (0.82, 0.50)),
+    "c": ((0.82, 0.50), (0.82, 0.92)),
+    "d": ((0.18, 0.92), (0.82, 0.92)),
+    "e": ((0.18, 0.50), (0.18, 0.92)),
+    "f": ((0.18, 0.08), (0.18, 0.50)),
+    "g": ((0.18, 0.50), (0.82, 0.50)),
+}
+DIGITS = {
+    "0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc",
+    "5": "afgcd", "6": "afgecd", "7": "abc", "8": "abcdefg", "9": "afgbcd",
+}
+
+
+def numeral_path(number):
+    box = 42.0
+    x0 = (CANVAS - box) / 2.0
+    y0 = (CANVAS - box) / 2.0
+    out = []
+    for ch in str(number):
+        for seg in DIGITS[ch]:
+            (u1, v1), (u2, v2) = SEG[seg]
+            out.append("M%.3f,%.3f L%.3f,%.3f" % (x0 + u1 * box, y0 + v1 * box,
+                                                  x0 + u2 * box, y0 + v2 * box))
+    return " ".join(out)
+
+
+def expand(component):
+    """Expand a component to the fully qualified ComponentInfo form."""
+    raw = component
+    if not raw.startswith("ComponentInfo{"):
+        raw = "ComponentInfo{%s}" % raw
+    m = re.match(r"^ComponentInfo\{([^/]+)/(.+)\}$", raw)
+    if not m:
+        fail("bad component string: %s" % component)
+        return component
+    pkg, cls = m.group(1), m.group(2)
+    if cls.startswith("."):
+        cls = pkg + cls
+    elif "." not in cls:
+        cls = pkg + "." + cls
+    return "ComponentInfo{%s/%s}" % (pkg, cls)
+
+
+def main():
+    data = json.loads(read(DATA))
+    pack = data["pack"]
+    icons = data["icons"]
+
+    seen = {}
+    for icon in icons:
+        for comp in icon["components"]:
+            full = expand(comp)
+            if full in seen:
+                fail("duplicate component %s (%s and %s)" % (full, seen[full], icon["name"]))
+            seen[full] = icon["name"]
+
+    drawable_dir = os.path.join(RES, "drawable")
+    for stale in os.listdir(drawable_dir) if os.path.isdir(drawable_dir) else []:
+        if stale.endswith(".xml"):
+            os.remove(os.path.join(drawable_dir, stale))
+
+    shipped = []
+    rows = []
+    for icon in icons:
+        name = icon["name"]
+        d = glyph_path_data(os.path.join(GLYPHS, icon["glyph"]))
+        if d is None:
+            continue
+        top, bottom = icon["palette"]
+        write(os.path.join(drawable_dir, "%s_bg.xml" % name), vector("M0,0h108v108h-108z", gradient=(top, bottom)))
+        write(os.path.join(drawable_dir, "%s_gloss.xml" % name),
+              vector("M0,0h108v108h-108z", gradient=("#59FFFFFF", "#00FFFFFF")))
+        if icon.get("dynamicCalendar"):
+            for day in range(1, 32):
+                nd = numeral_path(day)
+                write(os.path.join(drawable_dir, "calendar_%d_fg.xml" % day),
+                      vector(nd, stroke=icon["glyphColor"], stroke_width="6.4"))
+                write(os.path.join(drawable_dir, "calendar_%d.xml" % day),
+                      adaptive("%s_bg" % name, "calendar_%d_fg" % day, "calendar_%d_fg" % day))
+        if icon.get("dynamicClockHands"):
+            # hands are drawn from the centre upward; the launcher rotates each layer
+            write(os.path.join(drawable_dir, "clock_hour.xml"),
+                  vector("M54,54 L54,33", stroke="#FFFFFF", stroke_width="7"))
+            write(os.path.join(drawable_dir, "clock_minute.xml"),
+                  vector("M54,54 L54,25", stroke="#FFFFFF", stroke_width="5"))
+            write(os.path.join(drawable_dir, "clock_second.xml"),
+                  vector("M54,54 L54,21", stroke=icon["glyphColor"], stroke_width="2.5"))
+            write(os.path.join(drawable_dir, "clock_face.xml"),
+                  vector("M54,22a32,32 0 1,0 0.01,0", stroke="#FFFFFF", stroke_width="3"))
+            write(os.path.join(drawable_dir, "clock_fg_layer.xml"),
+                  layer_list([("clock_hour", "0", "360"), ("clock_minute", "0", "360"),
+                              ("clock_second", "0", "360")], "clock_face"))
+            write(os.path.join(drawable_dir, "%s_fg.xml" % name), layer_list(
+                [("clock_hour", "0", "360"), ("clock_minute", "0", "360"),
+                 ("clock_second", "0", "360")], "clock_face"))
+        else:
+            write(os.path.join(drawable_dir, "%s_fg.xml" % name),
+                  scaled_glyph(d, icon["glyphColor"]))
+        write(os.path.join(drawable_dir, "%s_mono.xml" % name),
+              scaled_glyph(d, "#000000"))
+        if icon.get("probe"):
+            write(os.path.join(drawable_dir, "%s.xml" % name), adaptive("%s_bg" % name, "%s_fg" % name, "%s_mono" % name))
+            shipped.append(name)
+        rows.append((name, icon["label"], "shipped" if icon.get("probe") else "data only",
+                     ", ".join(expand(c) for c in icon["components"])))
+
+    # generated-icon fallback set (probe only, to test whether the launcher honours it)
+    write(os.path.join(drawable_dir, "iconback.xml"), vector("M0,0h108v108h-108z", gradient=("#F4F5F9", "#D6DAE4")))
+    write(os.path.join(drawable_dir, "iconupon.xml"), vector("M0,0h108v108h-108z", gradient=("#40FFFFFF", "#00FFFFFF")))
+    write(os.path.join(drawable_dir, "iconmask.xml"),
+          vector("M18,18h72a14,14 0 0,1 14,14v44a14,14 0 0,1 -14,14h-72a14,14 0 0,1 -14,-14v-44a14,14 0 0,1 14,-14z", color="#FFFFFF"))
+
+    # pack launcher icon
+    write(os.path.join(drawable_dir, "pack_icon_bg.xml"), vector("M0,0h108v108h-108z", gradient=("#8FA7C6", "#2E4257")))
+    write(os.path.join(drawable_dir, "pack_icon_fg.xml"),
+          vector("M32,54a22,22 0 1,0 44,0a22,22 0 1,0 -44,0", stroke="#FFFFFF", stroke_width="8"))
+    write(os.path.join(RES, "mipmap-anydpi-v26", "ic_launcher.xml"),
+          adaptive("pack_icon_bg", "pack_icon_fg", "pack_icon_fg"))
+
+    # appfilter + drawable index
+    af = ['<?xml version="1.0" encoding="utf-8"?>', "<resources>",
+          '    <scale factor="0.92" />',
+          '    <iconback img1="iconback" />',
+          '    <iconmask img1="iconmask" />',
+          '    <iconupon img1="iconupon" />']
+    for icon in icons:
+        if not icon.get("probe"):
+            continue
+        for comp in icon["components"]:
+            af.append('    <item component="%s" drawable="%s" />' % (expand(comp), icon["name"]))
+        if icon.get("dynamicCalendar"):
+            for comp in icon["components"]:
+                af.append('    <calendar component="%s" prefix="calendar_" />' % expand(comp))
+        if icon.get("dynamicClockHands"):
+            af.append('    <dynamic-clock defaultHour="10" defaultMinute="10" defaultSecond="30"'
+                      ' drawable="clock" hourLayerIndex="0" minuteLayerIndex="1" secondLayerIndex="2" />')
+    af.append("</resources>")
+    appfilter = "\n".join(af) + "\n"
+    write(os.path.join(RES, "xml", "appfilter.xml"), appfilter)
+    write(os.path.join(ASSETS, "appfilter.xml"), appfilter)
+
+    dw = ['<?xml version="1.0" encoding="utf-8"?>', "<resources>", '    <category title="Probe" />']
+    for icon in icons:
+        if icon.get("probe"):
+            dw.append('    <item drawable="%s" />' % icon["name"])
+    dw.append("</resources>")
+    write(os.path.join(RES, "xml", "drawable.xml"), "\n".join(dw) + "\n")
+
+    write(os.path.join(RES, "values", "icon_index.xml"),
+          '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string-array name="icon_names">\n'
+          + "".join('        <item>%s</item>\n' % n for n in shipped)
+          + "    </string-array>\n</resources>\n")
+
+    # every drawable named in appfilter must exist on disk
+    for m in re.finditer(r'drawable="([^"]+)"', appfilter):
+        target = os.path.join(drawable_dir, m.group(1) + ".xml")
+        if not os.path.exists(target):
+            fail("appfilter names %s but %s does not exist" % (m.group(1), target))
+    for m in re.finditer(r'img1="([^"]+)"', appfilter):
+        if not os.path.exists(os.path.join(drawable_dir, m.group(1) + ".xml")):
+            fail("appfilter names %s but it does not exist" % m.group(1))
+    cal = [i for i in icons if i.get("dynamicCalendar") and i.get("probe")]
+    for icon in cal:
+        for day in range(1, 32):
+            if not os.path.exists(os.path.join(drawable_dir, "calendar_%d.xml" % day)):
+                fail("dynamic calendar is missing calendar_%d" % day)
+
+    # coverage report
+    lines = ["# Coverage — %s" % pack, "",
+             "Generated by tools/generate.py. Do not edit by hand.", "",
+             "| Icon | Label | In probe APK | Components |", "| --- | --- | --- | --- |"]
+    for name, label, state, comps in rows:
+        lines.append("| %s | %s | %s | %s |" % (name, label, state, comps))
+    lines += ["", "Dynamic calendar entries: %d of 31 day drawables present."
+              % (31 if cal else 0), ""]
+    write(os.path.join(DOCS, "COVERAGE.md"), "\n".join(lines))
+
+    if errors:
+        print("FAILED:")
+        for e in errors:
+            print("  - %s" % e)
+        return 1
+    print("generated %d shipped icons, %d glyphs total" % (len(shipped), len(icons)))
+    return 0
+
+
+def layer_list(hands, face):
+    """RotateDrawable layers plus the face, for a launcher-animated clock."""
+    parts = ['<?xml version="1.0" encoding="utf-8"?>',
+             '<layer-list xmlns:android="http://schemas.android.com/apk/res/android">']
+    for name, start, end in hands:
+        parts.append('    <item>')
+        parts.append('        <rotate android:drawable="@drawable/%s"' % name)
+        parts.append('            android:fromDegrees="%s" android:toDegrees="%s"' % (start, end))
+        parts.append('            android:pivotX="50%" android:pivotY="50%" />')
+        parts.append('    </item>')
+    parts.append('    <item android:drawable="@drawable/%s" />' % face)
+    parts.append('</layer-list>')
+    return "\n".join(parts) + "\n"
+
+
+def adaptive(bg, fg, mono):
+    return ('<?xml version="1.0" encoding="utf-8"?>\n'
+            '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+            '    <background android:drawable="@drawable/%s" />\n'
+            '    <foreground android:drawable="@drawable/%s" />\n'
+            '    <monochrome android:drawable="@drawable/%s" />\n'
+            '</adaptive-icon>\n' % (bg, fg, mono))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

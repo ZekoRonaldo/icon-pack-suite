@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <scale factor="0.92" />
+    <iconback img1="iconback" />
+    <iconmask img1="iconmask" />
+    <iconupon img1="iconupon" />
+    <item component="ComponentInfo{com.android.settings/com.android.settings.Settings}" drawable="settings" />
+    <item component="ComponentInfo{com.android.camera/com.android.camera.Camera}" drawable="camera" />
+    <item component="ComponentInfo{com.whatsapp/com.whatsapp.Main}" drawable="chat" />
+    <item component="ComponentInfo{com.termux/com.termux.app.TermuxActivity}" drawable="terminal" />
+    <item component="ComponentInfo{com.google.android.calendar/com.android.calendar.AllInOneActivity}" drawable="calendar" />
+    <calendar component="ComponentInfo{com.google.android.calendar/com.android.calendar.AllInOneActivity}" prefix="calendar_" />
+    <item component="ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}" drawable="clock" />
+    <dynamic-clock defaultHour="10" defaultMinute="10" defaultSecond="30" drawable="clock" hourLayerIndex="0" minuteLayerIndex="1" secondLayerIndex="2" />
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="icon_names">
+        <item>settings</item>
+        <item>camera</item>
+        <item>chat</item>
+        <item>terminal</item>
+        <item>calendar</item>
+        <item>clock</item>
+    </string-array>
+</resources>

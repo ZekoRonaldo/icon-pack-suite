@@ -1,0 +1,92 @@
+{
+  "pack": "orchard",
+  "probe": true,
+  "icons": [
+    {
+      "name": "settings",
+      "label": "Settings",
+      "glyph": "settings.svg",
+      "glyphColor": "#FFFFFF",
+      "palette": [
+        "#7D96B8",
+        "#31465F"
+      ],
+      "probe": true,
+      "components": [
+        "com.android.settings/.Settings"
+      ]
+    },
+    {
+      "name": "camera",
+      "label": "Camera",
+      "glyph": "camera.svg",
+      "glyphColor": "#FFFFFF",
+      "palette": [
+        "#5A5F68",
+        "#1B1D21"
+      ],
+      "probe": true,
+      "components": [
+        "com.android.camera/.Camera"
+      ]
+    },
+    {
+      "name": "chat",
+      "label": "WhatsApp",
+      "glyph": "chat.svg",
+      "glyphColor": "#FFFFFF",
+      "palette": [
+        "#6FE07C",
+        "#1E9E52"
+      ],
+      "probe": true,
+      "components": [
+        "com.whatsapp/.Main"
+      ]
+    },
+    {
+      "name": "terminal",
+      "label": "Termux",
+      "glyph": "terminal.svg",
+      "glyphColor": "#FFFFFF",
+      "palette": [
+        "#3B424C",
+        "#0E1116"
+      ],
+      "probe": true,
+      "components": [
+        "com.termux/.app.TermuxActivity"
+      ]
+    },
+    {
+      "name": "calendar",
+      "label": "Calendar (dynamic test)",
+      "glyph": "calendar.svg",
+      "glyphColor": "#FF453A",
+      "palette": [
+        "#FFFFFF",
+        "#DDE0E8"
+      ],
+      "probe": true,
+      "dynamicCalendar": true,
+      "components": [
+        "com.google.android.calendar/com.android.calendar.AllInOneActivity"
+      ]
+    },
+    {
+      "name": "clock",
+      "label": "Clock (dynamic clock test)",
+      "glyph": "clock.svg",
+      "glyphColor": "#FFFFFF",
+      "palette": [
+        "#8E8E96",
+        "#2A2A30"
+      ],
+      "probe": true,
+      "components": [
+        "com.google.android.deskclock/com.android.deskclock.DeskClock"
+      ],
+      "dynamicClockHands": true
+    }
+  ]
+}
