@@ -211,5 +211,132 @@
    "glassAlpha": "0.0",
    "fieldAlpha": "0.05"
   }
- ]
+ ],
+ "contrast": "soft",
+ "palettes": {
+  "soft": {
+   "settings": [
+    "#EDF2FA",
+    "#D3E0F2",
+    "#1F3A5C"
+   ],
+   "camera": [
+    "#F1F3F6",
+    "#DBDFE7",
+    "#1C2027"
+   ],
+   "phone": [
+    "#E8F8ED",
+    "#CBEBD7",
+    "#0F5E33"
+   ],
+   "messages": [
+    "#E9F2FD",
+    "#CFE1FA",
+    "#14488F"
+   ],
+   "brave": [
+    "#FFF1E5",
+    "#F9DCC6",
+    "#8E3708"
+   ],
+   "termux": [
+    "#EFF1F5",
+    "#D9DDE6",
+    "#12161C"
+   ],
+   "notely": [
+    "#FFF7E2",
+    "#F6E6BE",
+    "#7E5206"
+   ],
+   "tvremote": [
+    "#F0EDFF",
+    "#DCD3FA",
+    "#36217F"
+   ],
+   "instinct": [
+    "#ECEDFF",
+    "#D4D6FA",
+    "#1D2070"
+   ],
+   "chatgpt": [
+    "#E6F7F4",
+    "#C9EDE6",
+    "#07564C"
+   ],
+   "claude": [
+    "#FCEFE9",
+    "#F4DACC",
+    "#83380F"
+   ],
+   "poweramp": [
+    "#FFEEF1",
+    "#FAD4DA",
+    "#8A0C25"
+   ]
+  },
+  "strong": {
+   "settings": [
+    "#DCE6F5",
+    "#B9CDE8",
+    "#1F3A5C"
+   ],
+   "camera": [
+    "#E4E7EC",
+    "#C4CAD4",
+    "#1C2027"
+   ],
+   "phone": [
+    "#D8F2E1",
+    "#AFDEC2",
+    "#0F5E33"
+   ],
+   "messages": [
+    "#D9E9FC",
+    "#B4D0F5",
+    "#14488F"
+   ],
+   "brave": [
+    "#FFE7D2",
+    "#F7C7A6",
+    "#8E3708"
+   ],
+   "termux": [
+    "#E2E6EC",
+    "#C2C8D3",
+    "#12161C"
+   ],
+   "notely": [
+    "#FFEFC9",
+    "#F3D79A",
+    "#7E5206"
+   ],
+   "tvremote": [
+    "#E3DDFB",
+    "#C3B6F5",
+    "#36217F"
+   ],
+   "instinct": [
+    "#DDDFFC",
+    "#B8BCF5",
+    "#1D2070"
+   ],
+   "chatgpt": [
+    "#D5F1EB",
+    "#ACDFD4",
+    "#07564C"
+   ],
+   "claude": [
+    "#F8E2D6",
+    "#EFC4B0",
+    "#83380F"
+   ],
+   "poweramp": [
+    "#FFE0E6",
+    "#F7BAC5",
+    "#8A0C25"
+   ]
+  }
+ }
 }

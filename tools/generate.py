@@ -233,6 +233,15 @@ def main():
     data = json.loads(read(DATA))
     pack = data["pack"]
     icons = data["icons"]
+    # a style pack can expose its whole palette as one switch, so a look change is one value
+    if "palettes" in data and "contrast" in data:
+        table = data["palettes"][data["contrast"]]
+        for icon in icons:
+            if icon["name"] in table:
+                top, bottom, glyph = table[icon["name"]]
+                icon["palette"] = [top, bottom]
+                icon["glyphColor"] = glyph
+                icon["glassColor"] = glyph
 
     seen = {}
     for icon in icons:
