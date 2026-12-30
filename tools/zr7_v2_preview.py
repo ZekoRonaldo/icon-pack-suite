@@ -27,7 +27,7 @@ FIELD = {
     "settings": ("#7C8BBF", "#30377A"),
     "camera":   ("#EDECF8", "#9790DC"),
     "phone":    ("#1ADD40", "#017A2C"),
-    "messages": ("#0199FB", "#0029FA"),
+    "messages": ("#0CA8FF", "#0029FA"),
     "gallery":  ("#6440F2", "#4E51F0"),
     "clock":    ("#E1E0F0", "#615BA1"),
 }
@@ -106,7 +106,7 @@ def art_for(name, scale=None):
     layers = base(field, name)
     _glass = glass_layer()
     if name == "settings":
-        gear = gear_path(54, 54, 46, 37, ht=0.190, k=0.05)
+        gear = gear_path(54, 54, 47, 38, ht=0.150, k=0.075)
         hole = circle(54, 54, 15)
         hub = circle(54, 54, 19.5)
         ring = circle(54, 54, 22.0)
@@ -121,7 +121,7 @@ def art_for(name, scale=None):
             {"type": "path", "d": circle(54, 54, 6.0), "fill": "#2A2E5E", "opacity": 1},
         ]
     elif name == "messages":
-        bub = circle(54, 48, 34)
+        bub = circle(54, 48, 35.5)
         layers += [
             {"type": "blur", "d": bub, "fill": "#001B66", "opacity": 0.34, "sigma": 2.2,
              "transform": {"translate": [0, 2.6]}},
@@ -138,28 +138,29 @@ def art_for(name, scale=None):
         plate = rrect(6, 6, 102, 102, 18)
         layers += [
             {"type": "shadow", "d": plate, "fill": "#2B2450", "opacity": 0.30, "sigma": 2.6, "dy": 2.4},
-            {"type": "gpath", "d": plate, "gradient": ["#F4F3F9", "#A9A5BC"], "x1": 0, "y1": 0, "x2": 0, "y2": 1},
+            {"type": "gpath", "d": plate, "gradient": ["#F4F3F9", "#9591AA"], "x1": 0, "y1": 0, "x2": 0, "y2": 1},
             rgrad_layer(circle(54, 55, 49), 54, 55, 49, 40, 36, 74, ["#FBFAFE", "#8A87A6"]),
             rgrad_layer(circle(54, 55, 45), 54, 55, 45, 54, 55, 49, ["#46465F", "#09090F"]),
             rgrad_layer(circle(54, 55, 23), 54, 55, 23, 46, 46, 30, ["#8F7CFF", "#06050C"]),
-            {"type": "path", "d": circle(54, 55, 22.6), "fill": "#CFC8FF", "opacity": 0.65},
+            {"type": "path", "d": circle(54, 55, 22.8), "fill": "#EFEBFF", "opacity": 0.92},
             {"type": "path", "d": circle(54, 55, 21.4), "fill": "#0A0813", "opacity": 1},
             {"type": "blur", "d": circle(48, 49, 5), "fill": "#FFFFFF", "opacity": 0.92, "sigma": 1.4},
             {"type": "blur", "d": circle(60, 62, 4.0), "fill": "#D2B0FF", "opacity": 0.85, "sigma": 1.6},
             {"type": "blur", "d": circle(37, 39, 6.5), "fill": "#FFFFFF", "opacity": 0.55, "sigma": 2.2},
-            {"type": "blur", "d": circle(74, 78, 9), "fill": "#8F6BFF", "opacity": 0.55, "sigma": 3.4},
+            {"type": "blur", "d": circle(72, 76, 11), "fill": "#8B63FF", "opacity": 0.85, "sigma": 3.6},
         ]
     elif name == "gallery":
         back = "M42,94 L78,46 L116,94 Z"
-        front = "M-8,94 L40,46 L90,94 Z"
+        front = "M-4,94 L48,44 L96,94 Z"
         band = "M0,94 L0,91 Q54,88.5 108,91 L108,94 Z"
         layers += [
-            {"type": "blur", "d": circle(78, 33, 6), "fill": "#FFFFFF", "opacity": 0.97, "sigma": 0.6},
+            {"type": "blur", "d": circle(78, 33, 5.5), "fill": "#FFFFFF", "opacity": 0.97, "sigma": 0.6},
             {"type": "shadow", "d": back, "fill": "#2A1A6B", "opacity": 0.30, "sigma": 3.0, "dy": 2.5},
             {"type": "gpath", "d": back, "gradient": ["#9A88F8", "#6A55E0"], "x1": 0, "y1": 0, "x2": 0, "y2": 1},
             {"type": "shadow", "d": front, "fill": "#2A1A6B", "opacity": 0.22, "sigma": 2.6, "dy": 2.0},
             {"type": "gpath", "d": front, "gradient": ["#FFFFFF", "#D6CDF6"], "x1": 0, "y1": 0, "x2": 0, "y2": 1},
             {"type": "gpath", "d": band, "gradient": ["#8C93FA", "#4A5FE6"], "x1": 0, "y1": 0, "x2": 0, "y2": 1, "opacity": 0.95},
+            {"type": "blur", "d": "M0,91.6 L108,91.6 L108,93.4 L0,93.4 Z", "fill": "#B9BFFF", "opacity": 0.55, "sigma": 0.8},
         ]
     elif name == "clock":
         body = circle(54, 54, 51)
@@ -168,6 +169,7 @@ def art_for(name, scale=None):
             {"type": "shadow", "d": body, "fill": "#1B1638", "opacity": 0.30, "sigma": 2.8, "dy": 2.8},
             {"type": "gpath", "d": body, "gradient": ["#FFFFFF", "#E6E4F2"], "x1": 0, "y1": 0, "x2": 0, "y2": 1},
             rgrad_layer(dial, 54, 54, 37, 44, 38, 54, ["#343B4E", "#0E1119"]),
+            {"type": "blur", "d": circle(90, 52, 10), "fill": "#FFFFFF", "opacity": 0.30, "sigma": 5.0},
         ]
         for cx, cy, w, h in ((54, 26, 3.0, 8), (54, 82, 3.0, 8), (26, 54, 8, 3.0), (82, 54, 8, 3.0)):
             layers.append({"type": "path", "d": rrect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, min(w, h) / 2),
