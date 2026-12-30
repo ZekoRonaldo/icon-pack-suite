@@ -21,37 +21,37 @@ android {
         // Phase 1 ships orchard only; the rest are declared so Phase 2 is a data change.
         create("orchard") {
             dimension = "style"
-            applicationId = "com.zeko.iconpack.orchard"
+            applicationId = "com.ZeronePacks.ZR7edition.orchard"
             resValue("string", "pack_name", "Orchard")
         }
         create("horizon") {
             dimension = "style"
-            applicationId = "com.zeko.iconpack.horizon"
+            applicationId = "com.ZeronePacks.ZR7edition.horizon"
             resValue("string", "pack_name", "Horizon")
         }
         create("tangerine") {
             dimension = "style"
-            applicationId = "com.zeko.iconpack.tangerine"
+            applicationId = "com.ZeronePacks.ZR7edition.tangerine"
             resValue("string", "pack_name", "Tangerine")
         }
         create("breeze") {
             dimension = "style"
-            applicationId = "com.zeko.iconpack.breeze"
+            applicationId = "com.ZeronePacks.ZR7edition.breeze"
             resValue("string", "pack_name", "Breeze")
         }
         create("petal") {
             dimension = "style"
-            applicationId = "com.zeko.iconpack.petal"
+            applicationId = "com.ZeronePacks.ZR7edition.petal"
             resValue("string", "pack_name", "Petal")
         }
         create("acrylic") {
             dimension = "style"
-            applicationId = "com.zeko.iconpack.acrylic"
+            applicationId = "com.ZeronePacks.ZR7edition.acrylic"
             resValue("string", "pack_name", "Acrylic")
         }
         create("tonal") {
             dimension = "style"
-            applicationId = "com.zeko.iconpack.tonal"
+            applicationId = "com.ZeronePacks.ZR7edition.tonal"
             resValue("string", "pack_name", "Tonal")
         }
     }
