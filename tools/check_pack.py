@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render_pack
+import vec2svg
 
 ANDROID = os.environ.get("ANDROID_HOME") or "/workspace/android-sdk"
 RASTER = (".webp", ".png", ".jpg", ".jpeg", ".gif", ".bmp")
@@ -60,6 +61,29 @@ def vector_ok(text):
     return bad
 
 
+def render_real(name, size):
+    """Render a drawable through a real SVG rasteriser, not our own approximation.
+
+    The drawable XML is converted mechanically to SVG (vec2svg) and rasterised by ImageMagick,
+    so gradients and strokes behave the way the platform will draw them.
+    """
+    from PIL import Image
+    src = os.path.join(SRC_DRAWABLES, "%s_illustration.xml" % name)
+    if not os.path.exists(src):
+        cand = os.path.join(SRC_DRAWABLES, "clock_bg.xml") if name == "clock" else None
+        src = cand if cand and os.path.exists(cand) else None
+    if not src:
+        return None
+    svg = vec2svg.convert(open(src, encoding="utf-8").read(), size)
+    tmp_svg = "/tmp/check_%s_%d.svg" % (name, size)
+    tmp_png = "/tmp/check_%s_%d.png" % (name, size)
+    open(tmp_svg, "w", encoding="utf-8").write(svg)
+    subprocess.run(["convert", "-background", "none", tmp_svg, tmp_png], capture_output=True)
+    if not os.path.exists(tmp_png):
+        return None
+    return Image.open(tmp_png).convert("RGBA").resize((size, size), Image.LANCZOS)
+
+
 def field_colours():
     data = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "zr7pack.json")))
     return {i["name"]: i["palette"][0] for i in data["icons"]}
@@ -80,7 +104,7 @@ def render_sheet(apk, table, named):
     imgs = {}
     for size in (96, 192):
         for name in named:
-            im = render_pack.icon_png_source(name, size, SRC_DRAWABLES)
+            im = render_real(name, size)
             if im is None:
                 problems.append("could not render %s" % name)
                 continue
@@ -114,7 +138,11 @@ def render_sheet(apk, table, named):
             x, y = pad + c * (size + pad), pad + r * (size + pad + 12)
             im = imgs.get((name, size))
             if im is not None:
-                sheet.paste(im.convert("RGB"), (x, y), im.split()[-1])
+                # flatten onto a neutral plate so antialiased edges do not read as a dark
+                # outline against the sheet's near-black background
+                plate = Image.new("RGB", (size, size), (32, 32, 38))
+                plate.paste(im.convert("RGB"), (0, 0), im.split()[-1])
+                sheet.paste(plate, (x, y))
             d.text((x, y + size + 2), name[:13], fill=(200, 200, 210), font=f)
         out = os.path.join(root, "pack_render_%d.png" % size)
         sheet.save(out)

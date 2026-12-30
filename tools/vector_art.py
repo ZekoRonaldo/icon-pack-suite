@@ -75,12 +75,9 @@ def layers_to_vector(layers, name="icon"):
             out.append("  </path>\n" + close_g)
             continue
         if t in ("blur", "spec"):
-            # VectorDrawable has no blur: keep the shape as a flat, low-alpha form.
-            op = L.get("opacity", 0.25) * (0.55 if t == "spec" else 0.7)
-            if op < 0.05:
-                continue
-            d = L["d"] if L.get("d") else "M0,0h108v108h-108z"
-            out.append(open_g + '  <path android:pathData="%s" android:fillColor="%s"/>\n' % (d, _alpha(L.get("fill", "#FFFFFF"), op)) + close_g)
+            # No blur in a VectorDrawable. Flattening these to flat shapes drew a hard white
+            # ring around every glyph, so they are dropped and the depth is rebuilt below with
+            # two gradients that do not follow any silhouette.
             continue
         if t == "glass":
             out.append('  <path android:pathData="M0,0h108v%s h-108z">\n' % L.get("sheen_h", 60))
@@ -104,5 +101,18 @@ def layers_to_vector(layers, name="icon"):
                        % _alpha("#000000", L.get("inner", 0.14)))
             out.append("  </path>\n")
             continue
+    # depth, rebuilt as gradients: a bottom cast shadow and a highlight over the upper left
+    out.append('  <path android:pathData="M0,70h108v38h-108z">\n')
+    out.append('      <aapt:attr name="android:fillColor">\n'
+               '        <gradient android:type="linear" android:startX="0" android:startY="70"'
+               ' android:endX="0" android:endY="108" android:startColor="#00000000"'
+               ' android:endColor="#4D000000"/>\n      </aapt:attr>\n')
+    out.append("  </path>\n")
+    out.append('  <path android:pathData="M0,0h108v108h-108z">\n')
+    out.append('      <aapt:attr name="android:fillColor">\n'
+               '        <gradient android:type="radial" android:centerX="38" android:centerY="32"'
+               ' android:gradientRadius="62" android:startColor="#26FFFFFF" android:endColor="#00FFFFFF"/>\n'
+               '      </aapt:attr>\n')
+    out.append("  </path>\n")
     out.append(TAIL)
     return "".join(out)
