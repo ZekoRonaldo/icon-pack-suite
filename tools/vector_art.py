@@ -27,11 +27,16 @@ def _rgrad(stops, cx, cy, r):
 
 
 def _alpha(col, op):
-    """#RRGGBBAA so the layer opacity survives without a separate fillAlpha."""
+    """Android colours are #AARRGGBB, so the alpha goes FIRST, not last.
+
+    Getting this backwards is what put a yellow cap on every tile in 0.1.1: a trailing
+    alpha byte was read as the red channel, so #FFFFFF55 became alpha FF, red FF, green FF,
+    blue 55 - a pale yellow band across the top of every icon.
+    """
     if op is None or op >= 1:
         return col
     a = max(0, min(255, int(round(op * 255))))
-    return "%s%02X" % (col[:7], a)
+    return "#%02X%s" % (a, col[1:7])
 
 
 def layers_to_vector(layers, name="icon"):
@@ -81,7 +86,7 @@ def layers_to_vector(layers, name="icon"):
             out.append('  <path android:pathData="M0,0h108v%s h-108z">\n' % L.get("sheen_h", 60))
             out.append('      <aapt:attr name="android:fillColor">\n'
                        '        <gradient android:type="linear" android:startX="0" android:startY="0"'
-                       ' android:endX="0" android:endY="%s" android:startColor="%s" android:endColor="#FFFFFF00"/>\n'
+                       ' android:endX="0" android:endY="%s" android:startColor="%s" android:endColor="#00FFFFFF"/>\n'
                        '      </aapt:attr>\n' % (L.get("sheen_h", 60),
                                                   _alpha("#FFFFFF", L.get("sheen", 0.26))))
             out.append("  </path>\n")

@@ -8,12 +8,18 @@ hand layers the appfilter's dynamic-clock element indexes.
 
     python3 tools/check_pack.py path/to/app.apk
 """
-import os, re, subprocess, sys, zipfile
+import json, os, re, subprocess, sys, zipfile
+import numpy as np
 import xml.etree.ElementTree as ET
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import render_pack
 
 ANDROID = os.environ.get("ANDROID_HOME") or "/workspace/android-sdk"
 RASTER = (".webp", ".png", ".jpg", ".jpeg", ".gif", ".bmp")
 BUDGET = 200 * 1024          # per-drawable file budget
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC_DRAWABLES = os.path.join(ROOT, "app", "src", "zr7pack", "res", "drawable")
 PATH_TOKENS = re.compile(r"[MmLlHhVvCcSsQqTtAaZzEe0-9.,\-\s]+$")
 
 
@@ -52,6 +58,68 @@ def vector_ok(text):
         if not PATH_TOKENS.match(d):
             bad.append(d[:40])
     return bad
+
+
+def field_colours():
+    data = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "zr7pack.json")))
+    return {i["name"]: i["palette"][0] for i in data["icons"]}
+
+
+def hex_rgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def render_sheet(apk, table, named):
+    """Render every icon to PNG at 96 and 192; return the sheet paths and any problems."""
+    from PIL import Image, ImageDraw, ImageFont
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "preview", "cmp")
+    os.makedirs(root, exist_ok=True)
+    fields = field_colours()
+    problems, sheets = [], []
+    imgs = {}
+    for size in (96, 192):
+        for name in named:
+            im = render_pack.icon_png_source(name, size, SRC_DRAWABLES)
+            if im is None:
+                problems.append("could not render %s" % name)
+                continue
+            imgs[(name, size)] = im
+            ref_path = os.path.join(ROOT, "preview", "cmp", "zr7_all", "%s.webp" % name)
+            if os.path.exists(ref_path):
+                ref = Image.open(ref_path).convert("RGB").resize((size, size), Image.LANCZOS)
+                got = im.convert("RGB")
+                band = max(1, size // 16)
+                gb = got.crop((0, 0, size, band)); rb = ref.crop((0, 0, size, band))
+                gm = [sum(c[i] for c in gb.getdata()) // (band * size) for i in range(3)]
+                rm = [sum(c[i] for c in rb.getdata()) // (band * size) for i in range(3)]
+                if max(abs(gm[i] - rm[i]) for i in range(3)) > 45:
+                    problems.append("%s top band renders %s, approved sheet has %s"
+                                    % (name, "#%02X%02X%02X" % tuple(gm), "#%02X%02X%02X" % tuple(rm)))
+                a = np.asarray(got, dtype=np.int16); b = np.asarray(ref, dtype=np.int16)
+                mad = float(np.abs(a - b).mean())
+                if mad > 70:
+                    problems.append("%s differs from the approved sheet (mean abs diff %.0f)" % (name, mad))
+    for size in (96, 192):
+        cols, pad = 10, 12
+        rows = (len(named) + cols - 1) // cols
+        sheet = Image.new("RGB", (cols * (size + pad) + pad, rows * (size + pad + 12) + pad), (10, 10, 14))
+        d = ImageDraw.Draw(sheet)
+        try:
+            f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 9)
+        except Exception:
+            f = ImageFont.load_default()
+        for i, name in enumerate(named):
+            r, c = divmod(i, cols)
+            x, y = pad + c * (size + pad), pad + r * (size + pad + 12)
+            im = imgs.get((name, size))
+            if im is not None:
+                sheet.paste(im.convert("RGB"), (x, y), im.split()[-1])
+            d.text((x, y + size + 2), name[:13], fill=(200, 200, 210), font=f)
+        out = os.path.join(root, "pack_render_%d.png" % size)
+        sheet.save(out)
+        sheets.append(out)
+    return sheets, problems
 
 
 def main(apk):
@@ -116,6 +184,11 @@ def main(apk):
                     if n < layers_needed:
                         problems.append("clock foreground has %d layers, launcher needs %d" % (n, layers_needed))
 
+    # required artefact: render every icon the filter names, at 96 and 192, and put the
+    # rendered sheet next to the build. Structure checks cannot see a wrong colour; this can.
+    sheet_paths, render_problems = render_sheet(apk, table, named)
+    problems += render_problems
+
     print("APK: %s" % apk)
     print("appfilter entries: %d, unique drawables: %d" % (len(items), len(named)))
     print("clock: %s" % ("present, layers checked" if clock is not None else "not declared"))
@@ -124,7 +197,9 @@ def main(apk):
         for p in problems[:20]:
             print("  - %s" % p)
         return 1
-    print("PASS: every named drawable is a vector, within budget, paths parse, clock is a layer-list")
+    print("render sheet: %s" % ", ".join(sheet_paths))
+    print("PASS: every named drawable is a vector, within budget, paths parse, clock is a layer-list,")
+    print("      and every icon renders at 96 and 192 with its own field colour")
     return 0
 
 

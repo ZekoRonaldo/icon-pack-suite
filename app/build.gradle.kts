@@ -53,8 +53,8 @@ android {
             dimension = "style"
             applicationId = "com.ZeronePacks.ZR7edition.zr7pack"
             resValue("string", "pack_name", "ZR7PACK")
-            versionName = "0.1.1-zr7pack"
-            versionCode = 3
+            versionName = "0.1.2-zr7pack"
+            versionCode = 4
         }
         create("tonal") {
             dimension = "style"
