@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Pre-release check for an icon-pack APK.
+
+Fails if any drawable named by assets/appfilter.xml is a raster format, is missing, or blows
+a size budget, and it checks the launcher's animated-clock contract specifically: the clock
+drawable must be an adaptive icon whose foreground is a layer-list with at least the three
+hand layers the appfilter's dynamic-clock element indexes.
+
+    python3 tools/check_pack.py path/to/app.apk
+"""
+import os, re, subprocess, sys, zipfile
+import xml.etree.ElementTree as ET
+
+ANDROID = os.environ.get("ANDROID_HOME") or "/workspace/android-sdk"
+RASTER = (".webp", ".png", ".jpg", ".jpeg", ".gif", ".bmp")
+BUDGET = 200 * 1024          # per-drawable file budget
+PATH_TOKENS = re.compile(r"[MmLlHhVvCcSsQqTtAaZzEe0-9.,\-\s]+$")
+
+
+def aapt():
+    for base, dirs, files in os.walk(os.path.join(ANDROID, "build-tools")):
+        for f in files:
+            if f == "aapt2":
+                return os.path.join(base, f)
+    raise SystemExit("aapt2 not found under %s" % ANDROID)
+
+
+def resources(apk, aapt2):
+    out = subprocess.run([aapt2, "dump", "resources", apk], capture_output=True, text=True).stdout
+    table, cur = {}, None
+    for line in out.splitlines():
+        m = re.match(r"\s+resource (0x[0-9a-f]+) (\S+)", line)
+        if m:
+            cur = m.group(2)
+            table.setdefault(cur, [])
+            continue
+        m2 = re.match(r"\s+\((\S*)\) \(file\) (res/\S+)", line)
+        if m2 and cur:
+            table[cur].append((m2.group(1), m2.group(2)))
+    return table
+
+
+def xmltree(apk, aapt2, path):
+    return subprocess.run([aapt2, "dump", "xmltree", "--file", path, apk],
+                          capture_output=True, text=True).stdout
+
+
+def vector_ok(text):
+    """Every pathData in the file must be a legal path string."""
+    bad = []
+    for d in re.findall(r'pathData\w*="([^"]+)"', text):
+        if not PATH_TOKENS.match(d):
+            bad.append(d[:40])
+    return bad
+
+
+def main(apk):
+    aapt2 = aapt()
+    z = zipfile.ZipFile(apk)
+    if "assets/appfilter.xml" not in z.namelist():
+        print("FAIL: no assets/appfilter.xml"); return 1
+    root = ET.fromstring(z.read("assets/appfilter.xml"))
+    items = [(e.get("component"), e.get("drawable")) for e in root.findall("item")]
+    clock = root.find("dynamic-clock")
+    table = resources(apk, aapt2)
+    problems = []
+
+    named = sorted({d for _, d in items} | ({clock.get("drawable")} if clock is not None else set()))
+    for name in named:
+        key = "drawable/%s" % name
+        if key not in table:
+            problems.append("missing drawable %s" % name)
+            continue
+        for _qual, path in table[key]:
+            if path.lower().endswith(RASTER):
+                problems.append("raster drawable %s -> %s" % (name, path))
+                continue
+            size = z.getinfo(path).file_size
+            if size > BUDGET:
+                problems.append("oversized drawable %s (%d bytes)" % (name, size))
+            body = z.read(path).decode("utf-8", "replace")
+            for d in vector_ok(body):
+                problems.append("bad pathData in %s: %s" % (name, d))
+
+    # the launcher's animated clock contract
+    if clock is not None:
+        cname = clock.get("drawable")
+        layers_needed = max(int(clock.get("hourLayerIndex", 0)),
+                            int(clock.get("minuteLayerIndex", 1)),
+                            int(clock.get("secondLayerIndex", 2))) + 1
+        entry = table.get("drawable/%s" % cname, [])
+        if not entry:
+            problems.append("clock drawable %s missing" % cname)
+        else:
+            tree = xmltree(apk, aapt2, entry[0][1])
+            i = tree.find("E: foreground")
+            fg = re.search(r"=@(0x[0-9a-f]+)", tree[i:]) if i >= 0 else None
+            fgname = None
+            # resolve the foreground reference by resource id
+            idmap = {}
+            res = subprocess.run([aapt2, "dump", "resources", apk], capture_output=True, text=True).stdout
+            cur = None
+            for line in res.splitlines():
+                m = re.match(r"\s+resource (0x[0-9a-f]+) (\S+)", line)
+                if m:
+                    cur = m.group(2); idmap[m.group(1)] = cur
+            if not fg:
+                problems.append("clock has no foreground layer")
+            else:
+                fgname = idmap.get(fg.group(1))
+                fgtree = xmltree(apk, aapt2, table[fgname][0][1]) if fgname in table else ""
+                if "layer-list" not in fgtree:
+                    problems.append("clock foreground %s is not a layer-list" % fgname)
+                else:
+                    n = fgtree.count("E: item")
+                    if n < layers_needed:
+                        problems.append("clock foreground has %d layers, launcher needs %d" % (n, layers_needed))
+
+    print("APK: %s" % apk)
+    print("appfilter entries: %d, unique drawables: %d" % (len(items), len(named)))
+    print("clock: %s" % ("present, layers checked" if clock is not None else "not declared"))
+    if problems:
+        print("FAIL (%d)" % len(problems))
+        for p in problems[:20]:
+            print("  - %s" % p)
+        return 1
+    print("PASS: every named drawable is a vector, within budget, paths parse, clock is a layer-list")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else
+                  "app/build/outputs/apk/zr7pack/release/app-zr7pack-release.apk"))

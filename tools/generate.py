@@ -9,6 +9,7 @@ Adding an icon or a style is a data change. The script fails on duplicate compon
 missing glyphs or drawables, and unsupported SVG features.
 """
 import json
+import vector_art
 import os
 import re
 import shutil
@@ -449,7 +450,7 @@ def main():
                               ("clock_second", "0", "360")], "clock_face"))
             write(os.path.join(drawable_dir, "%s_fg.xml" % name), layer_list(
                 [("clock_hour", "0", "360"), ("clock_minute", "0", "360"),
-                 ("clock_second", "0", "360")], "clock_face"))
+                 ("clock_second", "0", "360")], None if icon.get("art") else "clock_face"))
         else:
             write(os.path.join(drawable_dir, "%s_fg.xml" % name),
                   scaled_glyph(d, icon["glyphColor"], size=gsize,
@@ -461,11 +462,21 @@ def main():
             os.makedirs(os.path.join(RES, "drawable-xxxhdpi"), exist_ok=True)
             svg_path = os.path.join(art_dir, "%s.svg" % name)
             compose_art(icon, svg_path)
-            rasterise(svg_path, os.path.join(RES, "drawable-xxxhdpi", "%s_illustration.webp" % name))
+            if data.get("vectorArt"):
+                if name == "clock":
+                    # launcher contract: the dial art is the adaptive background and the
+                    # foreground must stay the three-hand layer-list it animates
+                    write(os.path.join(drawable_dir, "clock_bg.xml"),
+                          vector_art.layers_to_vector(icon["art"]["layers"], name))
+                else:
+                    write(os.path.join(drawable_dir, "%s_illustration.xml" % name),
+                          vector_art.layers_to_vector(icon["art"]["layers"], name))
+            else:
+                rasterise(svg_path, os.path.join(RES, "drawable-xxxhdpi", "%s_illustration.webp" % name))
         write(os.path.join(drawable_dir, "%s_mono.xml" % name),
               scaled_glyph(d, "#000000"))
         if icon.get("probe"):
-            fg = "%s_illustration" % name if icon.get("art") else "%s_fg" % name
+            fg = "%s_illustration" % name if (icon.get("art") and name != "clock") else "%s_fg" % name
             write(os.path.join(drawable_dir, "%s.xml" % name), adaptive("%s_bg" % name, fg, "%s_mono" % name))
             shipped.append(name)
         rows.append((name, icon["label"], "shipped" if icon.get("probe") else "data only",
@@ -575,7 +586,8 @@ def layer_list(hands, face):
         parts.append('            android:fromDegrees="%s" android:toDegrees="%s"' % (start, end))
         parts.append('            android:pivotX="50%" android:pivotY="50%" />')
         parts.append('    </item>')
-    parts.append('    <item android:drawable="@drawable/%s" />' % face)
+    if face:
+        parts.append('    <item android:drawable="@drawable/%s" />' % face)
     parts.append('</layer-list>')
     return "\n".join(parts) + "\n"
 
