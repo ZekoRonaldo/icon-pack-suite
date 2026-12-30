@@ -74,7 +74,7 @@ def glyph_path_data(svg_path):
     return " ".join(kept)
 
 
-def vector(path_data, color=None, gradient=None, stroke=None, stroke_width=None):
+def vector(path_data, color=None, gradient=None, stroke=None, stroke_width=None, extra=None):
     parts = ['<?xml version="1.0" encoding="utf-8"?>',
              '<vector xmlns:android="http://schemas.android.com/apk/res/android"',
              '    xmlns:aapt="http://schemas.android.com/aapt"',
@@ -99,22 +99,34 @@ def vector(path_data, color=None, gradient=None, stroke=None, stroke_width=None)
     else:
         attrs.append('android:fillColor="%s"' % color)
         parts.append('  <path %s />' % " ".join(attrs))
+    for path, fill, alpha in (extra or []):
+        parts.append('  <path android:pathData="%s" android:fillColor="%s" android:fillAlpha="%s" />'
+                     % (path, fill, alpha))
     parts.append('</vector>')
     return "\n".join(parts) + "\n"
 
 
-def scaled_glyph(d, color, size=GLYPH_SIZE, alpha=None):
+GLASS = "M30,50a24,24 0 1,0 48,0a24,24 0 1,0 -48,0"
+
+
+def scaled_glyph(d, color, size=GLYPH_SIZE, alpha=None, glass=None):
+    """Glyph on a translucent glass disc: two layers, which is what gives the set depth."""
     scale = size / 24.0
     tx = (CANVAS - size) / 2.0
+    glass_layer = ""
+    if glass:
+        glass_layer = (' <path android:pathData="%s" android:fillColor="#FFFFFF"'
+                       ' android:fillAlpha="%s" />' % (GLASS, glass))
     inner = ('<vector xmlns:android="http://schemas.android.com/apk/res/android"'
              ' android:width="%ddp" android:height="%ddp"'
              ' android:viewportWidth="%d" android:viewportHeight="%d">'
+             '%s'
              ' <group android:scaleX="%.6f" android:scaleY="%.6f"'
              ' android:translateX="%.4f" android:translateY="%.4f">'
              ' <path android:pathData="%s" android:fillColor="%s"%s />'
              ' </group> </vector>')
     fill_alpha = ' android:fillAlpha="%s"' % alpha if alpha is not None else ""
-    return inner % (CANVAS, CANVAS, CANVAS, CANVAS, scale, scale, tx, tx, d, color, fill_alpha)
+    return inner % (CANVAS, CANVAS, CANVAS, CANVAS, glass_layer, scale, scale, tx, tx, d, color, fill_alpha)
 
 
 # --- numerals for the dynamic calendar test -------------------------------------------------
@@ -163,7 +175,54 @@ def expand(component):
     return "ComponentInfo{%s/%s}" % (pkg, cls)
 
 
+FALLBACK_SCALE = "0.62"
+
+
+def write_fallback_pngs(out_dir):
+    """Tile, mask and highlight as PNGs at launcher-icon size (432px = 108dp at 4x)."""
+    from PIL import Image, ImageDraw
+    os.makedirs(out_dir, exist_ok=True)
+    size = 432
+    inset = int(size * 0.06)
+    radius = int(size * 0.24)
+
+    def gradient(top, bottom):
+        grad = Image.new("RGBA", (1, size))
+        for y in range(size):
+            t = y / (size - 1)
+            grad.putpixel((0, y), tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3)) + (255,))
+        return grad.resize((size, size))
+
+    shape = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(shape).rounded_rectangle([inset, inset, size - inset - 1, size - inset - 1],
+                                            radius=radius, fill=255)
+
+    tile = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    tile.paste(gradient((244, 245, 249), (214, 218, 228)), (0, 0), shape)
+    tile.save(os.path.join(out_dir, "iconback.png"))
+
+    mask = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    mask.paste(Image.new("RGBA", (size, size), (255, 255, 255, 255)), (0, 0), shape)
+    mask.save(os.path.join(out_dir, "iconmask.png"))
+
+    upon = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    gloss = Image.new("RGBA", (1, size))
+    for y in range(size):
+        a = int(70 * max(0.0, 1.0 - y / (size * 0.55)))
+        gloss.putpixel((0, y), (255, 255, 255, a))
+    upon.paste(gloss.resize((size, size)), (0, 0), shape)
+    upon.save(os.path.join(out_dir, "iconupon.png"))
+
+
 def main():
+    global fallback
+    fallback = "tile"
+    for arg in sys.argv[1:]:
+        if arg.startswith("--fallback="):
+            fallback = arg.split("=", 1)[1]
+    if fallback not in ("tile", "none"):
+        print("unknown fallback mode: %s" % fallback)
+        return 2
     data = json.loads(read(DATA))
     pack = data["pack"]
     icons = data["icons"]
@@ -189,7 +248,9 @@ def main():
         if d is None:
             continue
         top, bottom = icon["palette"]
-        write(os.path.join(drawable_dir, "%s_bg.xml" % name), vector("M0,0h108v108h-108z", gradient=(top, bottom)))
+        write(os.path.join(drawable_dir, "%s_bg.xml" % name),
+              vector("M0,0h108v108h-108z", gradient=(top, bottom),
+                     extra=[("M-30,122a84,84 0 1,0 168,0a84,84 0 1,0 -168,0", "#FFFFFF", "0.07")]))
         write(os.path.join(drawable_dir, "%s_gloss.xml" % name),
               vector("M0,0h108v108h-108z", gradient=("#59FFFFFF", "#00FFFFFF")))
         if icon.get("dynamicCalendar"):
@@ -199,6 +260,7 @@ def main():
                       vector(nd, stroke=icon["glyphColor"], stroke_width="6.4"))
                 write(os.path.join(drawable_dir, "calendar_%d.xml" % day),
                       adaptive("%s_bg" % name, "calendar_%d_fg" % day, "calendar_%d_fg" % day))
+        gsize = icon.get("glyphSize", GLYPH_SIZE)
         if icon.get("dynamicClockHands"):
             # hands are drawn from the centre upward; the launcher rotates each layer
             write(os.path.join(drawable_dir, "clock_hour.xml"),
@@ -217,7 +279,7 @@ def main():
                  ("clock_second", "0", "360")], "clock_face"))
         else:
             write(os.path.join(drawable_dir, "%s_fg.xml" % name),
-                  scaled_glyph(d, icon["glyphColor"]))
+                  scaled_glyph(d, icon["glyphColor"], size=gsize, glass="0.14"))
         write(os.path.join(drawable_dir, "%s_mono.xml" % name),
               scaled_glyph(d, "#000000"))
         if icon.get("probe"):
@@ -226,11 +288,16 @@ def main():
         rows.append((name, icon["label"], "shipped" if icon.get("probe") else "data only",
                      ", ".join(expand(c) for c in icon["components"])))
 
-    # generated-icon fallback set (probe only, to test whether the launcher honours it)
-    write(os.path.join(drawable_dir, "iconback.xml"), vector("M0,0h108v108h-108z", gradient=("#F4F5F9", "#D6DAE4")))
-    write(os.path.join(drawable_dir, "iconupon.xml"), vector("M0,0h108v108h-108z", gradient=("#40FFFFFF", "#00FFFFFF")))
-    write(os.path.join(drawable_dir, "iconmask.xml"),
-          vector("M18,18h72a14,14 0 0,1 14,14v44a14,14 0 0,1 -14,14h-72a14,14 0 0,1 -14,-14v-44a14,14 0 0,1 14,-14z", color="#FFFFFF"))
+    # generated-icon fallback set: raster PNGs the size of a launcher icon, because launchers
+    # size the composite from these drawables and a vector's intrinsic size is not reliable here
+    if fallback == "tile":
+        write_fallback_pngs(os.path.join(RES, "drawable-xxxhdpi"))
+    else:
+        stale = os.path.join(RES, "drawable-xxxhdpi")
+        if os.path.isdir(stale):
+            for f in os.listdir(stale):
+                if f.startswith(("iconback", "iconmask", "iconupon")):
+                    os.remove(os.path.join(stale, f))
 
     # pack launcher icon
     write(os.path.join(drawable_dir, "pack_icon_bg.xml"), vector("M0,0h108v108h-108z", gradient=("#8FA7C6", "#2E4257")))
@@ -240,11 +307,12 @@ def main():
           adaptive("pack_icon_bg", "pack_icon_fg", "pack_icon_fg"))
 
     # appfilter + drawable index
-    af = ['<?xml version="1.0" encoding="utf-8"?>', "<resources>",
-          '    <scale factor="0.92" />',
-          '    <iconback img1="iconback" />',
-          '    <iconmask img1="iconmask" />',
-          '    <iconupon img1="iconupon" />']
+    af = ['<?xml version="1.0" encoding="utf-8"?>', "<resources>"]
+    if fallback == "tile":
+        af += ['    <scale factor="%s" />' % FALLBACK_SCALE,
+               '    <iconback img1="iconback" />',
+               '    <iconmask img1="iconmask" />',
+               '    <iconupon img1="iconupon" />']
     for icon in icons:
         if not icon.get("probe"):
             continue
@@ -253,6 +321,7 @@ def main():
         if icon.get("dynamicCalendar"):
             for comp in icon["components"]:
                 af.append('    <calendar component="%s" prefix="calendar_" />' % expand(comp))
+        gsize = icon.get("glyphSize", GLYPH_SIZE)
         if icon.get("dynamicClockHands"):
             af.append('    <dynamic-clock defaultHour="10" defaultMinute="10" defaultSecond="30"'
                       ' drawable="clock" hourLayerIndex="0" minuteLayerIndex="1" secondLayerIndex="2" />')
@@ -274,13 +343,20 @@ def main():
           + "    </string-array>\n</resources>\n")
 
     # every drawable named in appfilter must exist on disk
+    def resource_exists(name):
+        for d in os.listdir(RES):
+            if d == "drawable" or d.startswith("drawable-"):
+                for ext in (".xml", ".png", ".webp"):
+                    if os.path.exists(os.path.join(RES, d, name + ext)):
+                        return True
+        return False
+
     for m in re.finditer(r'drawable="([^"]+)"', appfilter):
-        target = os.path.join(drawable_dir, m.group(1) + ".xml")
-        if not os.path.exists(target):
-            fail("appfilter names %s but %s does not exist" % (m.group(1), target))
+        if not resource_exists(m.group(1)):
+            fail("appfilter names %s but no drawable resource matches it" % m.group(1))
     for m in re.finditer(r'img1="([^"]+)"', appfilter):
-        if not os.path.exists(os.path.join(drawable_dir, m.group(1) + ".xml")):
-            fail("appfilter names %s but it does not exist" % m.group(1))
+        if not resource_exists(m.group(1)):
+            fail("appfilter names %s but no drawable resource matches it" % m.group(1))
     cal = [i for i in icons if i.get("dynamicCalendar") and i.get("probe")]
     for icon in cal:
         for day in range(1, 32):
@@ -302,7 +378,7 @@ def main():
         for e in errors:
             print("  - %s" % e)
         return 1
-    print("generated %d shipped icons, %d glyphs total" % (len(shipped), len(icons)))
+    print("generated %d shipped icons, %d glyphs total, fallback=%s" % (len(shipped), len(icons), fallback))
     return 0
 
 

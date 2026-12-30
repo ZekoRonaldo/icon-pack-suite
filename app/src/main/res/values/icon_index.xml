@@ -3,9 +3,15 @@
     <string-array name="icon_names">
         <item>settings</item>
         <item>camera</item>
-        <item>chat</item>
-        <item>terminal</item>
-        <item>calendar</item>
-        <item>clock</item>
+        <item>phone</item>
+        <item>messages</item>
+        <item>brave</item>
+        <item>termux</item>
+        <item>notely</item>
+        <item>tvremote</item>
+        <item>instinct</item>
+        <item>chatgpt</item>
+        <item>claude</item>
+        <item>poweramp</item>
     </string-array>
 </resources>

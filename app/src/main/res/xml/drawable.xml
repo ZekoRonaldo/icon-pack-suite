@@ -3,8 +3,14 @@
     <category title="Probe" />
     <item drawable="settings" />
     <item drawable="camera" />
-    <item drawable="chat" />
-    <item drawable="terminal" />
-    <item drawable="calendar" />
-    <item drawable="clock" />
+    <item drawable="phone" />
+    <item drawable="messages" />
+    <item drawable="brave" />
+    <item drawable="termux" />
+    <item drawable="notely" />
+    <item drawable="tvremote" />
+    <item drawable="instinct" />
+    <item drawable="chatgpt" />
+    <item drawable="claude" />
+    <item drawable="poweramp" />
 </resources>
