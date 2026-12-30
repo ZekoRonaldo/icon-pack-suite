@@ -224,39 +224,44 @@ def ink_width(webp):
     return (xs.max() - xs.min()) / float(a.shape[1])
 
 
-results = {}
-for name in SIX:
-    if name in GLYPH_TARGET:
-        target = GLYPH_TARGET[name]
-        s = 3.6
-        for _ in range(3):
+def _main():
+    results = {}
+    for name in SIX:
+        if name in GLYPH_TARGET:
+            target = GLYPH_TARGET[name]
+            s = 3.6
+            for _ in range(3):
+                w = ink_width(render(name, s))
+                if w == 0:
+                    break
+                s *= target / w
             w = ink_width(render(name, s))
-            if w == 0:
-                break
-            s *= target / w
-        w = ink_width(render(name, s))
-        results[name] = (round(s, 2), round(w, 3))
-    else:
-        render(name)
-        results[name] = (None, round(ink_width(os.path.join(OUT, "%s.webp" % name)), 3))
+            results[name] = (round(s, 2), round(w, 3))
+        else:
+            render(name)
+            results[name] = (None, round(ink_width(os.path.join(OUT, "%s.webp" % name)), 3))
+    
+    def object_extent(webp, field):
+        a = np.asarray(Image.open(webp).convert("RGB")).astype(float)
+        ft = np.array([int(field[0][i:i+2], 16) for i in (1, 3, 5)], float)
+        fb = np.array([int(field[1][i:i+2], 16) for i in (1, 3, 5)], float)
+        h, w, _ = a.shape
+        ramp = (np.arange(h) / (h - 1.0))[:, None, None]
+        fieldimg = ft[None, None, :] * (1 - ramp) + fb[None, None, :] * ramp
+        d = np.abs(a - fieldimg).sum(axis=2)
+        m = d > 70
+        if m.sum() < 50:
+            return 0.0, 0.0
+        ys, xs = np.nonzero(m)
+        return (xs.max() - xs.min()) / float(w), (ys.max() - ys.min()) / float(h)
+    
+    print("rendered ->", OUT)
+    for n, (s, w) in results.items():
+        m = measure_tile(np.asarray(Image.open(os.path.join(OUT, "%s.webp" % n)).convert("RGB")), (0, 0, 432, 432))
+        ow, oh = object_extent(os.path.join(OUT, "%s.webp" % n), FIELD[n])
+        print("%-9s scale %-5s ink %.3f | glyphW %.3f glyphH %.3f objW %.3f objH %.3f gloss %+.1f top %s bot %s" % (
+            n, s, w, m["glyph_box"][2], m["glyph_box"][3], ow, oh, m["gloss"], m["top"], m["bottom"]))
 
-def object_extent(webp, field):
-    a = np.asarray(Image.open(webp).convert("RGB")).astype(float)
-    ft = np.array([int(field[0][i:i+2], 16) for i in (1, 3, 5)], float)
-    fb = np.array([int(field[1][i:i+2], 16) for i in (1, 3, 5)], float)
-    h, w, _ = a.shape
-    ramp = (np.arange(h) / (h - 1.0))[:, None, None]
-    fieldimg = ft[None, None, :] * (1 - ramp) + fb[None, None, :] * ramp
-    d = np.abs(a - fieldimg).sum(axis=2)
-    m = d > 70
-    if m.sum() < 50:
-        return 0.0, 0.0
-    ys, xs = np.nonzero(m)
-    return (xs.max() - xs.min()) / float(w), (ys.max() - ys.min()) / float(h)
 
-print("rendered ->", OUT)
-for n, (s, w) in results.items():
-    m = measure_tile(np.asarray(Image.open(os.path.join(OUT, "%s.webp" % n)).convert("RGB")), (0, 0, 432, 432))
-    ow, oh = object_extent(os.path.join(OUT, "%s.webp" % n), FIELD[n])
-    print("%-9s scale %-5s ink %.3f | glyphW %.3f glyphH %.3f objW %.3f objH %.3f gloss %+.1f top %s bot %s" % (
-        n, s, w, m["glyph_box"][2], m["glyph_box"][3], ow, oh, m["gloss"], m["top"], m["bottom"]))
+if __name__ == "__main__":
+    _main()

@@ -193,8 +193,8 @@
    "glyph": "mdi_compass.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#EB9072",
-    "#CB4F25"
+    "#E77955",
+    "#B54721"
    ],
    "probe": true,
    "components": [
@@ -285,8 +285,8 @@
    "glyph": "mdi_note-text.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#EABD6A",
-    "#C98B1B"
+    "#E7B455",
+    "#BD8319"
    ],
    "probe": true,
    "components": [
@@ -332,8 +332,8 @@
    "glyph": "mdi_remote.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#9280E3",
-    "#5138C0"
+    "#7760DC",
+    "#4630A6"
    ],
    "probe": true,
    "components": [
@@ -379,8 +379,8 @@
    "glyph": "mdi_creation.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#7375B5",
-    "#262A80"
+    "#595DCF",
+    "#252981"
    ],
    "probe": true,
    "components": [
@@ -426,7 +426,7 @@
    "glyph": "mdi_chat-processing.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#62B1A7",
+    "#49CABA",
     "#107B6E"
    ],
    "probe": true,
@@ -472,8 +472,8 @@
    "glyph": "mdi_asterisk.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#D89A7E",
-    "#B05B36"
+    "#D38A69",
+    "#A65430"
    ],
    "probe": true,
    "components": [
@@ -519,7 +519,7 @@
    "glyph": "mdi_equalizer.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#D66B80",
+    "#D5677D",
     "#AE1B38"
    ],
    "probe": true,
@@ -566,7 +566,7 @@
    "glyph": "mdi_account-multiple.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#739FD4",
+    "#6999D3",
     "#2763AB"
    ],
    "probe": true,
@@ -659,7 +659,7 @@
    "glyph": "mdi_google-play.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#6AB487",
+    "#51CD82",
     "#1B7F42"
    ],
    "probe": true,
@@ -705,7 +705,7 @@
    "glyph": "mdi_music-note.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#D56B6B",
+    "#D46868",
     "#AC1B1B"
    ],
    "probe": true,
@@ -891,7 +891,7 @@
    "glyph": "mdi_email.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#D77973",
+    "#D46F68",
     "#AF2F26"
    ],
    "probe": true,
@@ -937,7 +937,7 @@
    "glyph": "mdi_play-box.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#CC6265",
+    "#D05E61",
     "#A11014"
    ],
    "probe": true,
@@ -983,8 +983,8 @@
    "glyph": "mdi_cloud.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#759FDF",
-    "#2963BB"
+    "#6292DB",
+    "#275DB0"
    ],
    "probe": true,
    "components": [
@@ -1029,7 +1029,7 @@
    "glyph": "mdi_folder-multiple.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#DBB165",
+    "#DAAF62",
     "#B47C13"
    ],
    "probe": true,
@@ -1075,7 +1075,7 @@
    "glyph": "mdi_phone-check.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#6B98D0",
+    "#6898D3",
     "#1B59A5"
    ],
    "probe": true,
@@ -1121,7 +1121,7 @@
    "glyph": "mdi_download.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#62AD92",
+    "#46C99A",
     "#107551"
    ],
    "probe": true,
@@ -1213,8 +1213,8 @@
    "glyph": "mdi_cube-outline.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#8880D4",
-    "#4338AB"
+    "#7369D3",
+    "#3B30A6"
    ],
    "probe": true,
    "components": [
@@ -1259,7 +1259,7 @@
    "glyph": "mdi_sim.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#69A798",
+    "#47C9AA",
     "#1A6D59"
    ],
    "probe": true,
@@ -1305,7 +1305,7 @@
    "glyph": "mdi_engine.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#D68C67",
+    "#D68C66",
     "#AE4917"
    ],
    "probe": true,
@@ -1351,7 +1351,7 @@
    "glyph": "mdi_folder.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#729FD5",
+    "#6999D3",
     "#2563AC"
    ],
    "probe": true,
@@ -1397,7 +1397,7 @@
    "glyph": "mdi_shield-check.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#69B37E",
+    "#50CC73",
     "#197E36"
    ],
    "probe": true,
@@ -1443,7 +1443,7 @@
    "glyph": "mdi_magnify.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#738AD4",
+    "#6982D3",
     "#2647AB"
    ],
    "probe": true,
@@ -1489,8 +1489,8 @@
    "glyph": "mdi_surround-sound.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#7880BE",
-    "#2D398E"
+    "#6471D2",
+    "#2A3791"
    ],
    "probe": true,
    "components": [
@@ -1535,8 +1535,8 @@
    "glyph": "mdi_file-document-edit.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#9280D4",
-    "#5138AB"
+    "#8069D3",
+    "#4A30A6"
    ],
    "probe": true,
    "components": [
@@ -1581,7 +1581,7 @@
    "glyph": "mdi_folder-edit.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#D69B6A",
+    "#D59967",
     "#AE5D1B"
    ],
    "probe": true,
@@ -1719,7 +1719,7 @@
    "glyph": "mdi_radar.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#62A49D",
+    "#3FC7B9",
     "#106A60"
    ],
    "probe": true,
@@ -1765,7 +1765,7 @@
    "glyph": "mdi_key.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#7390D0",
+    "#698AD3",
     "#264EA5"
    ],
    "probe": true,
@@ -1812,7 +1812,7 @@
    "glyph": "mdi_gamepad-variant.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#D56B9C",
+    "#D4689A",
     "#AC1B5F"
    ],
    "probe": true,
@@ -1858,7 +1858,7 @@
    "glyph": "mdi_account-circle.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#6F8CD5",
+    "#6987D3",
     "#2148AC"
    ],
    "probe": true,
@@ -1996,8 +1996,8 @@
    "glyph": "mdi_brain.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#7884D4",
-    "#2D3FAB"
+    "#6977D3",
+    "#2D3EAA"
    ],
    "probe": true,
    "components": [
@@ -2042,7 +2042,7 @@
    "glyph": "mdi_translate.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#6A9CD5",
+    "#689BD4",
     "#1B5FAC"
    ],
    "probe": true,
@@ -2088,7 +2088,7 @@
    "glyph": "mdi_send.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#69AAD0",
+    "#66ABD3",
     "#1A72A5"
    ],
    "probe": true,
@@ -2134,7 +2134,7 @@
    "glyph": "mdi_camera-iris.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#D56D94",
+    "#D46891",
     "#AC1E54"
    ],
    "probe": true,
@@ -2180,7 +2180,7 @@
    "glyph": "mdi_microphone.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#CA73A7",
+    "#D369A9",
     "#9E276D"
    ],
    "probe": true,
@@ -2226,7 +2226,7 @@
    "glyph": "mdi_music-box.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#C5667B",
+    "#D05B75",
     "#971532"
    ],
    "probe": true,
@@ -2272,7 +2272,7 @@
    "glyph": "mdi_account-tie-voice.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#6F8EB5",
+    "#568BCE",
     "#224C80"
    ],
    "probe": true,
@@ -2364,7 +2364,7 @@
    "glyph": "mdi_email-fast.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#D68073",
+    "#D37769",
     "#AE3926"
    ],
    "probe": true,
@@ -2411,7 +2411,7 @@
    "glyphColor": "#FFFFFF",
    "palette": [
     "#788192",
-    "#2D3A51"
+    "#1C3562"
    ],
    "probe": true,
    "components": [
@@ -2456,7 +2456,7 @@
    "glyph": "mdi_scoreboard.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#68AA80",
+    "#48CA77",
     "#187238"
    ],
    "probe": true,
@@ -2502,7 +2502,7 @@
    "glyph": "mdi_play-circle.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#8875D4",
+    "#7E69D3",
     "#432AAB"
    ],
    "probe": true,
@@ -2548,7 +2548,7 @@
    "glyph": "chat.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#6ABE8C",
+    "#59CF89",
     "#1B8E49"
    ],
    "probe": true,
@@ -2595,7 +2595,7 @@
    "glyphColor": "#FFFFFF",
    "palette": [
     "#75808E",
-    "#2A384C"
+    "#1C375F"
    ],
    "probe": true,
    "components": [
@@ -2640,7 +2640,7 @@
    "glyph": "mdi_video.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#60A7A1",
+    "#40C7BC",
     "#0D6D66"
    ],
    "probe": true,
@@ -2732,7 +2732,7 @@
    "glyph": "mdi_check-decagram.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#68AD80",
+    "#4ACB77",
     "#187539"
    ],
    "probe": true,
@@ -2778,7 +2778,7 @@
    "glyph": "mdi_web.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#6E90CA",
+    "#668ED2",
     "#204F9E"
    ],
    "probe": true,
@@ -2825,7 +2825,7 @@
    "glyphColor": "#FFFFFF",
    "palette": [
     "#757C8E",
-    "#29344C"
+    "#1C315F"
    ],
    "probe": true,
    "components": [
@@ -2916,7 +2916,7 @@
    "glyph": "mdi_palette.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#8778D0",
+    "#7B69D3",
     "#422DA5"
    ],
    "probe": true,
@@ -2962,8 +2962,8 @@
    "glyph": "mdi_shape.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#758496",
-    "#2A3E56"
+    "#437FC8",
+    "#1D3D63"
    ],
    "probe": true,
    "components": [
@@ -3008,7 +3008,7 @@
    "glyph": "mdi_car.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#64A77F",
+    "#43C879",
     "#126D37"
    ],
    "probe": true,
@@ -3054,7 +3054,7 @@
    "glyph": "mdi_palette-swatch.svg",
    "glyphColor": "#FFFFFF",
    "palette": [
-    "#CA73A3",
+    "#D369A4",
     "#9E2768"
    ],
    "probe": true,
