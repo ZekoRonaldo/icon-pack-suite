@@ -949,5 +949,13 @@
     "studio14.application.auraicons/com.one4studio.iconpack.MainActivity"
    ]
   }
- ]
+ ],
+ "alternates": {
+  "whatsapp": {
+   "glyph": "orchard_whatsapp.svg",
+   "enabled": false,
+   "note": "Orchard-drawn WhatsApp mark: bubble with read ticks, distinct from Messages. Off until he says yes."
+  }
+ },
+ "coverage": "full"
 }

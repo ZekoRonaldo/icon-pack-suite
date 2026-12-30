@@ -127,8 +127,19 @@ private fun PackScreen(packName: String, names: List<String>) {
                     }
                 }
                 Spacer(Modifier.height(16.dp))
+                Card(
+                    Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF3F4F8)),
+                    shape = RoundedCornerShape(16.dp)
+                ) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text(string(R.string.licence_title), fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+                        Spacer(Modifier.height(6.dp))
+                        Text(string(R.string.licence_body), fontSize = 13.sp, lineHeight = 19.sp)
+                    }
+                }
                 Text(
-                    "No internet permission. No ads. No analytics. Icon artwork is original; glyph sources are credited in NOTICES.md.",
+                    "No internet permission. No ads. No analytics.",
                     fontSize = 12.sp,
                     color = Color(0xFF6B7280),
                     modifier = Modifier.padding(bottom = 24.dp)

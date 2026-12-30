@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <category title="Probe" />
+    <item drawable="settings" />
+    <item drawable="camera" />
+    <item drawable="phone" />
+    <item drawable="messages" />
+    <item drawable="photos" />
+    <item drawable="clock" />
+    <item drawable="calculator" />
+    <item drawable="notes" />
+    <item drawable="files" />
+    <item drawable="mail" />
+    <item drawable="music" />
+    <item drawable="whatsapp" />
+</resources>

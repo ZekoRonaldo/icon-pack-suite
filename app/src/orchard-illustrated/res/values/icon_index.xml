@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="icon_names">
+        <item>settings</item>
+        <item>camera</item>
+        <item>notely</item>
+    </string-array>
+</resources>

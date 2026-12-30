@@ -12,6 +12,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -109,6 +110,111 @@ def vector(path_data, color=None, gradient=None, stroke=None, stroke_width=None,
 
 GLASS = "M30,50a24,24 0 1,0 48,0a24,24 0 1,0 -48,0"
 
+
+
+
+ART_DIR = None
+
+
+def compose_art(icon, out_svg):
+    """Build one illustration from the icon's layer recipe and write it as SVG.
+
+    Layer types:
+      bg      linear gradient field: gradient [top, bottom]
+      path    solid shape: d, fill, opacity
+      gpath   gradient shape: d, gradient [a, b], x1/y1/x2/y2 (unit coords), opacity
+      rgrad   radial gradient shape: d, gradient [centre, edge], cx/cy/r, opacity
+      blur    blurred copy of a shape, for a cast shadow: d, fill, opacity, sigma
+      shadow  shorthand: a blurred copy of d offset by dy
+      spec    shorthand: soft white highlight ellipse, cx/cy/rx/ry/opacity/sigma
+      Any layer may carry transform: {rotate: deg, scale: n, translate: [x, y]}
+    """
+    layers = icon["art"]["layers"]
+    defs, body = [], []
+    gi = 0
+
+    def transform(L):
+        t = L.get("transform")
+        if not t:
+            return ""
+        bits = []
+        if "translate" in t:
+            bits.append("translate(%s,%s)" % (t["translate"][0], t["translate"][1]))
+        if "rotate" in t:
+            bits.append("rotate(%s,54,54)" % t["rotate"])
+        if "scale" in t:
+            bits.append("scale(%s)" % t["scale"])
+        return ' transform="%s"' % " ".join(bits)
+
+    def gradient_id(stops, kind, geom):
+        nonlocal gi
+        gi += 1
+        gid = "g%d" % gi
+        if kind == "linear":
+            defs.append('<linearGradient id="%s" x1="%s" y1="%s" x2="%s" y2="%s">'
+                        '<stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/>'
+                        '</linearGradient>' % ((gid,) + geom + tuple(stops)))
+        else:
+            defs.append('<radialGradient id="%s" cx="%s" cy="%s" r="%s">'
+                        '<stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/>'
+                        '</radialGradient>' % ((gid,) + geom + tuple(stops)))
+        return gid
+
+    for L in layers:
+        kind = L.get("type")
+        if kind == "bg":
+            gid = gradient_id(L["gradient"], "linear", (0, 0, 0, 1))
+            body.append('<rect width="108" height="108" fill="url(#%s)"/>' % gid)
+        elif kind == "path":
+            body.append('<path d="%s" fill="%s" opacity="%s"%s/>'
+                        % (L["d"], L["fill"], L.get("opacity", 1), transform(L)))
+        elif kind == "gpath":
+            gid = gradient_id(L["gradient"], "linear",
+                              (L.get("x1", 0), L.get("y1", 0), L.get("x2", 0), L.get("y2", 1)))
+            body.append('<path d="%s" fill="url(#%s)" opacity="%s"%s/>'
+                        % (L["d"], gid, L.get("opacity", 1), transform(L)))
+        elif kind == "rgrad":
+            gid = gradient_id(L["gradient"], "radial",
+                              (L.get("cx", 54), L.get("cy", 54), L.get("r", 54)))
+            body.append('<path d="%s" fill="url(#%s)" opacity="%s"%s/>'
+                        % (L["d"], gid, L.get("opacity", 1), transform(L)))
+        elif kind == "blur":
+            defs.append('<filter id="soft%d" x="-40%%" y="-40%%" width="180%%" height="180%%">'
+                        '<feGaussianBlur stdDeviation="%s"/></filter>' % (gi, L.get("sigma", 2)))
+            body.append('<path d="%s" fill="%s" opacity="%s" filter="url(#soft%d)"%s/>'
+                        % (L["d"], L["fill"], L.get("opacity", 0.35), gi, transform(L)))
+            gi += 1
+        elif kind == "shadow":
+            defs.append('<filter id="soft%d" x="-40%%" y="-40%%" width="180%%" height="180%%">'
+                        '<feGaussianBlur stdDeviation="%s"/></filter>' % (gi, L.get("sigma", 3)))
+            body.append('<path d="%s" fill="%s" opacity="%s" transform="translate(0,%s)" '
+                        'filter="url(#soft%d)"/>'
+                        % (L["d"], L.get("fill", "#000000"), L.get("opacity", 0.3),
+                           L.get("dy", 4), gi))
+            gi += 1
+        elif kind == "spec":
+            defs.append('<filter id="soft%d" x="-40%%" y="-40%%" width="180%%" height="180%%">'
+                        '<feGaussianBlur stdDeviation="%s"/></filter>' % (gi, L.get("sigma", 4)))
+            body.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="#FFFFFF" '
+                        'opacity="%s" filter="url(#soft%d)"/>'
+                        % (L.get("cx", 40), L.get("cy", 34), L.get("rx", 22), L.get("ry", 12),
+                           L.get("opacity", 0.28), gi))
+            gi += 1
+        else:
+            fail("unknown art layer type %r in %s" % (kind, icon["name"]))
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 108 108">'
+           '<defs>%s</defs>%s</svg>' % ("".join(defs), "".join(body)))
+    write(out_svg, svg)
+    return svg
+
+
+def rasterise(svg_path, out_webp):
+    """SVG to a single 432px WebP, which is what a blurred or layered illustration needs."""
+    proc = subprocess.run(["convert", "-background", "none", "-density", "384", svg_path,
+                           "-resize", "432x432", "-define", "webp:lossless=true", out_webp],
+                          capture_output=True, text=True)
+    if proc.returncode != 0 or not os.path.exists(out_webp) or os.path.getsize(out_webp) < 512:
+        fail("rasterise failed for %s: %s" % (os.path.basename(svg_path), proc.stderr.strip()[:200]))
 
 def scaled_glyph(d, color, size=GLYPH_SIZE, alpha=None, glass=None, glass_color="#FFFFFF"):
     """Glyph on a translucent glass disc: two layers, which is what gives the set depth."""
@@ -215,6 +321,10 @@ def write_fallback_pngs(out_dir):
     upon.save(os.path.join(out_dir, "iconupon.png"))
 
 
+def name_hint(icon):
+    return icon.get("name", "?")
+
+
 def main():
     global fallback, PACK, DATA, RES, ASSETS
     fallback = "none"
@@ -234,6 +344,11 @@ def main():
     pack = data["pack"]
     icons = data["icons"]
     # a style pack can expose its whole palette as one switch, so a look change is one value
+    # alternates stay off until the owner asks for them: one flag, then a regenerate
+    for icon in icons:
+        alt = data.get("alternates", {}).get(icon["name"])
+        if alt and alt.get("enabled"):
+            icon["glyph"] = alt["glyph"]
     if "palettes" in data and "contrast" in data:
         table = data["palettes"][data["contrast"]]
         for icon in icons:
@@ -242,6 +357,22 @@ def main():
                 icon["palette"] = [top, bottom]
                 icon["glyphColor"] = glyph
                 icon["glassColor"] = glyph
+
+    # coverage gate: with coverage "full", every launchable component on the device must be mapped,
+    # and nothing may be mapped that is not on the device.
+    device_file = os.path.join(ROOT, "tools", "data", "device-components.txt")
+    if data.get("coverage") == "full" and os.path.exists(device_file):
+        device = [c.strip() for c in read(device_file).splitlines() if c.strip()]
+        mapped = set()
+        for icon in icons:
+            for comp in icon["components"]:
+                mapped.add(expand(comp))
+        missing = [c for c in device if expand(c) not in mapped]
+        extra = [c for c in mapped if c not in set(expand(c) for c in device)]
+        for c in missing:
+            fail("device component has no icon: %s" % c)
+        for c in extra:
+            fail("icon maps a component the device does not have: %s" % c)
 
     seen = {}
     for icon in icons:
@@ -260,6 +391,9 @@ def main():
     rows = []
     for icon in icons:
         name = icon["name"]
+        if icon.get("art") and not icon.get("glyph"):
+            fail("illustrated icon %s has no glyph for its monochrome layer" % name_hint(icon))
+            continue
         d = glyph_path_data(os.path.join(GLYPHS, icon["glyph"]))
         if d is None:
             continue
@@ -299,10 +433,18 @@ def main():
                   scaled_glyph(d, icon["glyphColor"], size=gsize,
                                glass=icon.get("glassAlpha", "0.14"),
                                glass_color=icon.get("glassColor", "#FFFFFF")))
+        if icon.get("art"):
+            art_dir = os.path.join(ROOT, "app", "src", PACK, "art")
+            os.makedirs(art_dir, exist_ok=True)
+            os.makedirs(os.path.join(RES, "drawable-xxxhdpi"), exist_ok=True)
+            svg_path = os.path.join(art_dir, "%s.svg" % name)
+            compose_art(icon, svg_path)
+            rasterise(svg_path, os.path.join(RES, "drawable-xxxhdpi", "%s_illustration.webp" % name))
         write(os.path.join(drawable_dir, "%s_mono.xml" % name),
               scaled_glyph(d, "#000000"))
         if icon.get("probe"):
-            write(os.path.join(drawable_dir, "%s.xml" % name), adaptive("%s_bg" % name, "%s_fg" % name, "%s_mono" % name))
+            fg = "%s_illustration" % name if icon.get("art") else "%s_fg" % name
+            write(os.path.join(drawable_dir, "%s.xml" % name), adaptive("%s_bg" % name, fg, "%s_mono" % name))
             shipped.append(name)
         rows.append((name, icon["label"], "shipped" if icon.get("probe") else "data only",
                      ", ".join(expand(c) for c in icon["components"])))

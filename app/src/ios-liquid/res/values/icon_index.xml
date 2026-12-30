@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="icon_names">
+        <item>settings</item>
+        <item>camera</item>
+        <item>phone</item>
+        <item>messages</item>
+        <item>photos</item>
+        <item>clock</item>
+        <item>calculator</item>
+        <item>notes</item>
+        <item>files</item>
+        <item>mail</item>
+        <item>music</item>
+        <item>whatsapp</item>
+    </string-array>
+</resources>

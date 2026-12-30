@@ -6,4 +6,6 @@
     <string name="probe_title">Phase 1 probe</string>
     <string name="probe_body">Five icons only: Settings, Camera, WhatsApp, Termux and Calendar. Everything else falls through to the generated tile if the launcher supports it. This build exists to answer what ZeroLauncher does, not to look finished.</string>
     <string name="search_hint">Search icons</string>
+    <string name="licence_title">Licences</string>
+    <string name="licence_body">Glyph outlines in this pack come from Material Design Icons (github.com/Templarian/MaterialDesign), licensed under the Apache License 2.0, apache.org/licenses/LICENSE-2.0.\n\nEverything else in each icon is original: the colour fields, the glass layers, the calendar numerals and the clock hands. No OEM artwork was extracted or traced, and no SF Symbols are used.\n\nThird-party app names and marks belong to their owners. This pack is personal use until that is reviewed.\n\nThe same notices live in NOTICES.md in the repository.</string>
 </resources>
