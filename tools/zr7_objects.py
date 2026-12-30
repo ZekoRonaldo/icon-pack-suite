@@ -569,3 +569,50 @@ def stack():
 
 BUILDERS.update({"akbon": phone_gear, "detector": radar, "tra": list_rows,
                  "mtmanager": folder_pen, "zerolog": stack})
+
+
+def cups_bold():
+    return [body("M24,64 A30,30 0 0,1 84,64", "#FFFFFF", "#DCE4F1"),
+            {"type": "blur", "d": "M24,64 A30,30 0 0,1 84,64", "fill": "#FFFFFF", "opacity": 0.95, "sigma": 3.6},
+            body(rrect(14, 56, 36, 90, 9), "#FFFFFF", "#D6DEEE"),
+            body(rrect(72, 56, 94, 90, 9), "#FFFFFF", "#D6DEEE")]
+
+
+def two_d_bold():
+    a = "M28,30 L54,30 C76,30 86,44 86,54 C86,64 76,78 54,78 L28,78 Z"
+    inner = "M28,30 L42,30 C58,30 64,44 64,54 C64,64 58,78 42,78 L28,78 Z"
+    return [shadow(a), body(a, "#FFFFFF", "#DDE4F1"),
+            {"type": "path", "d": inner, "fill": "#1A1F2B", "opacity": 0.45}]
+
+
+def radar_bold():
+    b = circle(54, 54, 30)
+    return [shadow(b), body(b, "#FFFFFF", "#DDE4F1"),
+            {"type": "path", "d": circle(54, 54, 22), "fill": "#5C7CF0", "opacity": 0.22},
+            {"type": "path", "d": circle(54, 54, 13), "fill": "#5C7CF0", "opacity": 0.30},
+            flat("M54,54 L54,24 A30,30 0 0,1 80,40 Z", "#5C7CF0", 0.45),
+            flat(circle(54, 54, 4.5), "#3E5BC0", 0.95)]
+
+
+def phone_cog():
+    b = rrect(30, 16, 78, 92, 10)
+    return [shadow(b), body(b, "#FFFFFF", "#DCE4F1"),
+            flat(rrect(36, 26, 72, 60, 3), "#5C7CF0", 0.30),
+            rgrad_layer(circle(54, 74, 13), 54, 74, 13, 50, 70, 16, ["#C9D2E0", "#7A879E"]),
+            flat(circle(54, 74, 5), "#FFFFFF", 0.95)]
+
+
+def stack_lines():
+    out = []
+    for i, y in enumerate((24, 36, 48)):
+        out.append(shadow(rrect(28, y, 80, y + 28, 5), 0.20, 1.6, 1.2))
+        out.append(body(rrect(28, y, 80, y + 28, 5), "#FFFFFF", "#DCE4F1"))
+        if i == 2:
+            out.append(flat(rrect(36, y + 8, 66, y + 11, 1.5), "#8E9AB2", 0.8))
+            out.append(flat(rrect(36, y + 15, 60, y + 18, 1.5), "#8E9AB2", 0.8))
+    return out
+
+
+BUILDERS.update({"soundcore": cups_bold, "dolby": two_d_bold, "detector": radar_bold,
+                 "akbon": phone_cog, "zerolog": stack_lines,
+                 "instinct": lambda: starburst(4, 10, 34, 7)})
