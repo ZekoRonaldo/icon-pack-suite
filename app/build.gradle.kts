@@ -12,8 +12,8 @@ android {
     defaultConfig {
         minSdk = 33
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1-probe"
+        versionCode = 2
+        versionName = "0.2-orchard"
     }
 
     flavorDimensions += "style"
@@ -68,7 +68,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
-            isShrinkResources = true
+            isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("release")
         }

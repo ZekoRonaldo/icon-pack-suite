@@ -1,223 +1,953 @@
 {
-  "pack": "orchard",
-  "note": "Orchard round 1. Twelve icons: his home screen and dock first, per his rule. Everything else follows in the batch after he approves the look.",
-  "icons": [
-    {
-      "name": "settings",
-      "label": "Settings",
-      "glyph": "settings.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#9FB4CE",
-        "#3B5675"
-      ],
-      "probe": true,
-      "components": [
-        "com.android.settings/.Settings"
-      ]
-    },
-    {
-      "name": "camera",
-      "label": "Camera",
-      "glyph": "camera.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#7C828C",
-        "#22252A"
-      ],
-      "probe": true,
-      "components": [
-        "com.android.camera/.Camera"
-      ]
-    },
-    {
-      "name": "phone",
-      "label": "Phone",
-      "glyph": "mdi_phone.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#8CE9A6",
-        "#1E9E52"
-      ],
-      "probe": true,
-      "components": [
-        "com.android.dialer/.main.impl.MainActivity"
-      ]
-    },
-    {
-      "name": "messages",
-      "label": "Messages",
-      "glyph": "chat.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#8FD0FF",
-        "#2E7FE0"
-      ],
-      "probe": true,
-      "components": [
-        "com.android.messaging/.ui.conversationlist.ConversationListActivity"
-      ]
-    },
-    {
-      "name": "brave",
-      "label": "Brave",
-      "glyph": "mdi_compass.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#FFBE7A",
-        "#E2582A"
-      ],
-      "probe": true,
-      "components": [
-        "com.brave.browser/com.google.android.apps.chrome.Main"
-      ]
-    },
-    {
-      "name": "termux",
-      "label": "Termux",
-      "glyph": "terminal.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#4A525E",
-        "#0D1015"
-      ],
-      "probe": true,
-      "components": [
-        "com.termux/.app.TermuxActivity"
-      ]
-    },
-    {
-      "name": "notely",
-      "label": "Notely",
-      "glyph": "mdi_note-text.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#FFD98A",
-        "#E09B1E"
-      ],
-      "probe": true,
-      "components": [
-        "com.example.notely/.MainActivity"
-      ],
-      "glyphSize": 60
-    },
-    {
-      "name": "tvremote",
-      "label": "TV Remote",
-      "glyph": "mdi_remote.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#C0AEFF",
-        "#5B3FD6"
-      ],
-      "probe": true,
-      "components": [
-        "com.personal.samsungirremote/.MainActivity"
-      ],
-      "glyphSize": 62
-    },
-    {
-      "name": "instinct",
-      "label": "Instinct",
-      "glyph": "mdi_creation.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#8C9BFF",
-        "#2B2F8F"
-      ],
-      "probe": true,
-      "components": [
-        "co.instinct.mobile/.MainActivity"
-      ],
-      "glyphSize": 60
-    },
-    {
-      "name": "chatgpt",
-      "label": "ChatGPT",
-      "glyph": "mdi_chat-processing.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#9BE8DA",
-        "#12897B"
-      ],
-      "probe": true,
-      "components": [
-        "com.openai.chatgpt/.MainActivity"
-      ]
-    },
-    {
-      "name": "claude",
-      "label": "Claude",
-      "glyph": "mdi_asterisk.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#F5BFA6",
-        "#C4663C"
-      ],
-      "probe": true,
-      "components": [
-        "com.anthropic.claude/.mainactivity.MainActivity"
-      ],
-      "glyphSize": 66
-    },
-    {
-      "name": "poweramp",
-      "label": "Poweramp",
-      "glyph": "mdi_equalizer.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#FF9AA9",
-        "#C21F3F"
-      ],
-      "probe": true,
-      "components": [
-        "com.maxmpz.audioplayer/.standard_adaptive"
-      ],
-      "glyphSize": 62
-    },
-    {
-      "name": "whatsapp",
-      "label": "WhatsApp",
-      "glyph": "chat.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#6FE07C",
-        "#1E9E52"
-      ],
-      "probe": false,
-      "components": [
-        "com.whatsapp/.Main"
-      ]
-    },
-    {
-      "name": "calendar",
-      "label": "Calendar",
-      "glyph": "calendar.svg",
-      "glyphColor": "#FF453A",
-      "palette": [
-        "#FFFFFF",
-        "#DDE0E8"
-      ],
-      "probe": false,
-      "dynamicCalendar": true,
-      "components": [
-        "com.google.android.calendar/com.android.calendar.AllInOneActivity"
-      ]
-    },
-    {
-      "name": "clock",
-      "label": "Clock",
-      "glyph": "clock.svg",
-      "glyphColor": "#FFFFFF",
-      "palette": [
-        "#A0A0AA",
-        "#2A2A30"
-      ],
-      "probe": false,
-      "dynamicClockHands": true,
-      "components": [
-        "com.google.android.deskclock/com.android.deskclock.DeskClock"
-      ]
-    }
-  ]
+ "pack": "orchard",
+ "note": "Orchard full set: every launchable component in iconinfo.txt, home screen and dock first.",
+ "icons": [
+  {
+   "name": "settings",
+   "label": "Settings",
+   "glyph": "settings.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#9FB4CE",
+    "#3B5675"
+   ],
+   "probe": true,
+   "components": [
+    "com.android.settings/.Settings"
+   ]
+  },
+  {
+   "name": "camera",
+   "label": "Camera",
+   "glyph": "camera.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#7C828C",
+    "#22252A"
+   ],
+   "probe": true,
+   "components": [
+    "com.android.camera/.Camera"
+   ]
+  },
+  {
+   "name": "phone",
+   "label": "Phone",
+   "glyph": "mdi_phone.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#8CE9A6",
+    "#1E9E52"
+   ],
+   "probe": true,
+   "components": [
+    "com.android.dialer/.main.impl.MainActivity"
+   ]
+  },
+  {
+   "name": "messages",
+   "label": "Messages",
+   "glyph": "chat.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#8FD0FF",
+    "#2E7FE0"
+   ],
+   "probe": true,
+   "components": [
+    "com.android.messaging/.ui.conversationlist.ConversationListActivity"
+   ]
+  },
+  {
+   "name": "brave",
+   "label": "Brave",
+   "glyph": "mdi_compass.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFBE7A",
+    "#E2582A"
+   ],
+   "probe": true,
+   "components": [
+    "com.brave.browser/com.google.android.apps.chrome.Main"
+   ]
+  },
+  {
+   "name": "termux",
+   "label": "Termux",
+   "glyph": "terminal.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#4A525E",
+    "#0D1015"
+   ],
+   "probe": true,
+   "components": [
+    "com.termux/.app.TermuxActivity"
+   ]
+  },
+  {
+   "name": "notely",
+   "label": "Notely",
+   "glyph": "mdi_note-text.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFD98A",
+    "#E09B1E"
+   ],
+   "probe": true,
+   "components": [
+    "com.example.notely/.MainActivity"
+   ],
+   "glyphSize": 60
+  },
+  {
+   "name": "tvremote",
+   "label": "TV Remote",
+   "glyph": "mdi_remote.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#C0AEFF",
+    "#5B3FD6"
+   ],
+   "probe": true,
+   "components": [
+    "com.personal.samsungirremote/.MainActivity"
+   ],
+   "glyphSize": 62
+  },
+  {
+   "name": "instinct",
+   "label": "Instinct",
+   "glyph": "mdi_creation.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#8C9BFF",
+    "#2B2F8F"
+   ],
+   "probe": true,
+   "components": [
+    "co.instinct.mobile/.MainActivity"
+   ],
+   "glyphSize": 60
+  },
+  {
+   "name": "chatgpt",
+   "label": "ChatGPT",
+   "glyph": "mdi_chat-processing.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#9BE8DA",
+    "#12897B"
+   ],
+   "probe": true,
+   "components": [
+    "com.openai.chatgpt/.MainActivity"
+   ]
+  },
+  {
+   "name": "claude",
+   "label": "Claude",
+   "glyph": "mdi_asterisk.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#F5BFA6",
+    "#C4663C"
+   ],
+   "probe": true,
+   "components": [
+    "com.anthropic.claude/.mainactivity.MainActivity"
+   ],
+   "glyphSize": 66
+  },
+  {
+   "name": "poweramp",
+   "label": "Poweramp",
+   "glyph": "mdi_equalizer.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FF9AA9",
+    "#C21F3F"
+   ],
+   "probe": true,
+   "components": [
+    "com.maxmpz.audioplayer/.standard_adaptive"
+   ],
+   "glyphSize": 62
+  },
+  {
+   "name": "contacts",
+   "label": "Contacts",
+   "glyph": "mdi_account-multiple.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#9AD7FF",
+    "#2C6FBF"
+   ],
+   "probe": true,
+   "components": [
+    "com.android.contacts/.activities.PeopleActivity",
+    "com.google.android.contacts/com.android.contacts.activities.PeopleActivity"
+   ]
+  },
+  {
+   "name": "gallery",
+   "label": "Gallery",
+   "glyph": "mdi_image-multiple.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFC98F",
+    "#D2691E"
+   ],
+   "probe": true,
+   "components": [
+    "com.android.gallery3d/.zeroone.ZeroOneGalleryActivity"
+   ]
+  },
+  {
+   "name": "playstore",
+   "label": "Play Store",
+   "glyph": "mdi_google-play.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#A8E6A3",
+    "#1E8E4A"
+   ],
+   "probe": true,
+   "components": [
+    "com.android.vending/.AssetBrowserActivity"
+   ]
+  },
+  {
+   "name": "ytmusic",
+   "label": "YouTube Music",
+   "glyph": "mdi_music-note.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FF9C9C",
+    "#C01F1F"
+   ],
+   "probe": true,
+   "components": [
+    "com.google.android.apps.youtube.music/.activities.MusicActivity"
+   ]
+  },
+  {
+   "name": "calculator",
+   "label": "Calculator",
+   "glyph": "mdi_calculator.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#B8C2CF",
+    "#3E4A5A"
+   ],
+   "probe": true,
+   "components": [
+    "com.google.android.calculator/com.android.calculator2.Calculator"
+   ]
+  },
+  {
+   "name": "calendar",
+   "label": "Calendar",
+   "glyph": "calendar.svg",
+   "glyphColor": "#FF453A",
+   "palette": [
+    "#FFFFFF",
+    "#DDE0E8"
+   ],
+   "probe": true,
+   "components": [
+    "com.google.android.calendar/com.android.calendar.AllInOneActivity"
+   ],
+   "dynamicCalendar": true
+  },
+  {
+   "name": "clock",
+   "label": "Clock",
+   "glyph": "clock.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#A0A0AA",
+    "#2A2A30"
+   ],
+   "probe": true,
+   "components": [
+    "com.google.android.deskclock/com.android.deskclock.DeskClock"
+   ],
+   "dynamicClockHands": true
+  },
+  {
+   "name": "gmail",
+   "label": "Gmail",
+   "glyph": "mdi_email.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFAFA8",
+    "#C3352B"
+   ],
+   "probe": true,
+   "components": [
+    "com.google.android.gm/.ConversationListActivityGmail"
+   ]
+  },
+  {
+   "name": "youtube",
+   "label": "YouTube",
+   "glyph": "mdi_play-box.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FF9E9E",
+    "#B31217"
+   ],
+   "probe": true,
+   "components": [
+    "com.google.android.youtube/.app.honeycomb.Shell$HomeActivity"
+   ]
+  },
+  {
+   "name": "drive",
+   "label": "Drive",
+   "glyph": "mdi_cloud.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#A9D6FF",
+    "#2E6FD0"
+   ],
+   "probe": true,
+   "components": [
+    "com.google.android.apps.docs/.app.NewMainProxyActivity"
+   ]
+  },
+  {
+   "name": "filemanager",
+   "label": "File Manager",
+   "glyph": "mdi_folder-multiple.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFD79A",
+    "#C98A16"
+   ],
+   "probe": true,
+   "components": [
+    "com.mixplorer/.activities.BrowseActivity"
+   ]
+  },
+  {
+   "name": "truecaller",
+   "label": "Truecaller",
+   "glyph": "mdi_phone-check.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#9CD3FF",
+    "#1F63B8"
+   ],
+   "probe": true,
+   "components": [
+    "com.truecaller/.ui.TruecallerInit"
+   ]
+  },
+  {
+   "name": "downloads",
+   "label": "Downloads",
+   "glyph": "mdi_download.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#9EE7C8",
+    "#12835B"
+   ],
+   "probe": true,
+   "components": [
+    "idm.internet.download.manager.plus/idm.internet.download.manager.MainActivity"
+   ]
+  },
+  {
+   "name": "backup",
+   "label": "Swift Backup",
+   "glyph": "mdi_backup-restore.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#BFC8D8",
+    "#3A4557"
+   ],
+   "probe": true,
+   "components": [
+    "org.swiftapps.swiftbackup/.intro.IntroActivity"
+   ]
+  },
+  {
+   "name": "sandbox",
+   "label": "Sandbox",
+   "glyph": "mdi_cube-outline.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#C7BDFF",
+    "#4B3FBF"
+   ],
+   "probe": true,
+   "components": [
+    "com.android.axion.sandbox/.MainActivity"
+   ]
+  },
+  {
+   "name": "sim",
+   "label": "SIM Toolkit",
+   "glyph": "mdi_sim.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#A9E0D0",
+    "#1D7A63"
+   ],
+   "probe": true,
+   "components": [
+    "com.android.stk/.StkMain"
+   ]
+  },
+  {
+   "name": "engine",
+   "label": "Zero Engine",
+   "glyph": "mdi_engine.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFC48F",
+    "#C2521A"
+   ],
+   "probe": true,
+   "components": [
+    "com.fakhrads.zeroengine/.ui.MainActivity"
+   ]
+  },
+  {
+   "name": "files",
+   "label": "Files",
+   "glyph": "mdi_folder.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#9ED3FF",
+    "#2A6FC0"
+   ],
+   "probe": true,
+   "components": [
+    "com.google.android.apps.nbu.files/.home.HomeActivity"
+   ]
+  },
+  {
+   "name": "safety",
+   "label": "Safety",
+   "glyph": "mdi_shield-check.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#9FE3A8",
+    "#1C8C3C"
+   ],
+   "probe": true,
+   "components": [
+    "com.google.android.apps.safetyhub/.LauncherActivity"
+   ]
+  },
+  {
+   "name": "search",
+   "label": "Google",
+   "glyph": "mdi_magnify.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#BFD4FF",
+    "#2B4FBF"
+   ],
+   "probe": true,
+   "components": [
+    "com.google.android.googlequicksearchbox/.SearchActivity"
+   ]
+  },
+  {
+   "name": "dolby",
+   "label": "Dolby",
+   "glyph": "mdi_surround-sound.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#B9C6FF",
+    "#33409E"
+   ],
+   "probe": true,
+   "components": [
+    "org.lunaris.dolby/.ui.DolbyActivity"
+   ]
+  },
+  {
+   "name": "zerolog",
+   "label": "Zerolog",
+   "glyph": "mdi_file-document-edit.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#D3C7FF",
+    "#5B3FBF"
+   ],
+   "probe": true,
+   "components": [
+    "org.zeroone.zerolog/.ui.MainActivity"
+   ]
+  },
+  {
+   "name": "mtmanager",
+   "label": "MT Manager",
+   "glyph": "mdi_folder-edit.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFCFA8",
+    "#C2681E"
+   ],
+   "probe": true,
+   "components": [
+    "bin.mt.plus/.MainLightIcon"
+   ]
+  },
+  {
+   "name": "akbon",
+   "label": "Akbon",
+   "glyph": "mdi_cellphone-cog.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#C0CBD9",
+    "#39465A"
+   ],
+   "probe": true,
+   "components": [
+    "com.akbon.miui/.MainActivity"
+   ]
+  },
+  {
+   "name": "amazon",
+   "label": "Amazon",
+   "glyph": "mdi_cart.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFD08A",
+    "#C97A0E"
+   ],
+   "probe": true,
+   "components": [
+    "com.amazon.mShop.android.shopping/com.amazon.mShop.home.HomeActivity"
+   ]
+  },
+  {
+   "name": "detector",
+   "label": "Detector",
+   "glyph": "mdi_radar.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#A8E6DC",
+    "#12766B"
+   ],
+   "probe": true,
+   "components": [
+    "com.arundharamods.detector/.MainActivity"
+   ]
+  },
+  {
+   "name": "authenticator",
+   "label": "Authenticator",
+   "glyph": "mdi_key.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#A9C8FF",
+    "#2B57B8"
+   ],
+   "probe": true,
+   "components": [
+    "com.azure.authenticator/.ui.LaunchActivity",
+    "com.google.android.apps.authenticator2/.main.MainActivity"
+   ]
+  },
+  {
+   "name": "game",
+   "label": "Superking",
+   "glyph": "mdi_gamepad-variant.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFB4D0",
+    "#C01F6A"
+   ],
+   "probe": true,
+   "components": [
+    "com.camelgames.superking/.UnityPlayerActivity"
+   ]
+  },
+  {
+   "name": "facebook",
+   "label": "Facebook",
+   "glyph": "mdi_account-circle.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#9FC4FF",
+    "#2551C0"
+   ],
+   "probe": true,
+   "components": [
+    "com.facebook.katana/.LoginActivity"
+   ]
+  },
+  {
+   "name": "fawry",
+   "label": "Fawry",
+   "glyph": "mdi_wallet.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFE08A",
+    "#C79A12"
+   ],
+   "probe": true,
+   "components": [
+    "com.fawry.myfawry/com.emeint.android.mwallet2.view.StartupActivity"
+   ]
+  },
+  {
+   "name": "tagger",
+   "label": "MP3 Tagger",
+   "glyph": "mdi_tag.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#C9D3E0",
+    "#3C4A5E"
+   ],
+   "probe": true,
+   "components": [
+    "com.fillobotto.mp3tagger/activities.MainActivity"
+   ]
+  },
+  {
+   "name": "gemini",
+   "label": "Gemini",
+   "glyph": "mdi_brain.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#B7C4FF",
+    "#3346BF"
+   ],
+   "probe": true,
+   "components": [
+    "com.google.android.apps.bard/.shellapp.BardEntryPointActivity"
+   ]
+  },
+  {
+   "name": "translate",
+   "label": "Translate",
+   "glyph": "mdi_translate.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#A8D8FF",
+    "#1E6AC0"
+   ],
+   "probe": true,
+   "components": [
+    "com.google.android.apps.translate/.TranslateActivity"
+   ]
+  },
+  {
+   "name": "telegram",
+   "label": "Telegram",
+   "glyph": "mdi_send.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#9FD8F5",
+    "#1D7FB8"
+   ],
+   "probe": true,
+   "components": [
+    "com.iMe.android/org.telegram.ui.LaunchActivityDefault2Icon"
+   ]
+  },
+  {
+   "name": "instagram",
+   "label": "Instagram",
+   "glyph": "mdi_camera-iris.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFB0C8",
+    "#C0225E"
+   ],
+   "probe": true,
+   "components": [
+    "com.instagram.android/.activity.MainTabActivity"
+   ]
+  },
+  {
+   "name": "karaoke",
+   "label": "Karaoke",
+   "glyph": "mdi_microphone.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFC2E0",
+    "#B02C7A"
+   ],
+   "probe": true,
+   "components": [
+    "com.karaokesync.app/.MainActivity"
+   ]
+  },
+  {
+   "name": "powerampunlock",
+   "label": "Poweramp Unlock",
+   "glyph": "mdi_music-box.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFA9B8",
+    "#A81838"
+   ],
+   "probe": true,
+   "components": [
+    "com.maxmpz.audioplayer.unlock/.LauncherRedirectorActivity"
+   ]
+  },
+  {
+   "name": "assistant",
+   "label": "Mobiways",
+   "glyph": "mdi_account-tie-voice.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#B6D9FF",
+    "#26558F"
+   ],
+   "probe": true,
+   "components": [
+    "com.mobiways.assistant/.MainActivity"
+   ]
+  },
+  {
+   "name": "soundcore",
+   "label": "Soundcore",
+   "glyph": "mdi_headphones.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#B9C4D2",
+    "#2E3947"
+   ],
+   "probe": true,
+   "components": [
+    "com.oceanwing.soundcore/.activity.WelcomeActivity"
+   ]
+  },
+  {
+   "name": "spark",
+   "label": "Spark",
+   "glyph": "mdi_email-fast.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFB7A8",
+    "#C2402B"
+   ],
+   "probe": true,
+   "components": [
+    "com.readdle.spark/.app.MainActivity"
+   ]
+  },
+  {
+   "name": "kernelsu",
+   "label": "KernelSU",
+   "glyph": "mdi_shield-crown.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#C3D0E0",
+    "#33415A"
+   ],
+   "probe": true,
+   "components": [
+    "com.rifsxd.ksunext/.ui.MainActivity"
+   ]
+  },
+  {
+   "name": "scores",
+   "label": "365Scores",
+   "glyph": "mdi_scoreboard.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#A6E8B8",
+    "#1B7F3F"
+   ],
+   "probe": true,
+   "components": [
+    "com.scores365/.AppIconAlias0"
+   ]
+  },
+  {
+   "name": "seven",
+   "label": "7PLAY",
+   "glyph": "mdi_play-circle.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#C3B4FF",
+    "#4B2FBF"
+   ],
+   "probe": true,
+   "components": [
+    "com.seven.play7.debug/com.seven.play7.MainActivity"
+   ]
+  },
+  {
+   "name": "whatsapp",
+   "label": "WhatsApp",
+   "glyph": "chat.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#6FE07C",
+    "#1E9E52"
+   ],
+   "probe": true,
+   "components": [
+    "com.whatsapp/.Main"
+   ]
+  },
+  {
+   "name": "swiftkey",
+   "label": "SwiftKey",
+   "glyph": "mdi_keyboard.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#B9C9DE",
+    "#2F3F55"
+   ],
+   "probe": true,
+   "components": [
+    "com.touchtype.swiftkey/com.touchtype.LauncherActivityIcon"
+   ]
+  },
+  {
+   "name": "tiktok",
+   "label": "TikTok Lite",
+   "glyph": "mdi_video.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#A8E8E0",
+    "#0F7A72"
+   ],
+   "probe": true,
+   "components": [
+    "com.zhiliaoapp.musically.go/.mini.MainActivity"
+   ]
+  },
+  {
+   "name": "tra",
+   "label": "TRA",
+   "glyph": "mdi_receipt-text.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#C9D4E2",
+    "#394759"
+   ],
+   "probe": true,
+   "components": [
+    "eg.gov.tra/.ui.splash.SplashActivity"
+   ]
+  },
+  {
+   "name": "integrity",
+   "label": "Integrity",
+   "glyph": "mdi_check-decagram.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#A6E5B4",
+    "#1B8340"
+   ],
+   "probe": true,
+   "components": [
+    "gr.nikolasspyr.integritycheck/.MainActivity"
+   ]
+  },
+  {
+   "name": "via",
+   "label": "Via",
+   "glyph": "mdi_web.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#A8D0FF",
+    "#2458B0"
+   ],
+   "probe": true,
+   "components": [
+    "mark.via.gp/mark.via.Shell"
+   ]
+  },
+  {
+   "name": "shizuku",
+   "label": "Shizuku",
+   "glyph": "mdi_shield-bug.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#BFC8DE",
+    "#2E3A55"
+   ],
+   "probe": true,
+   "components": [
+    "moe.shizuku.privileged.api/moe.shizuku.manager.MainActivity"
+   ]
+  },
+  {
+   "name": "firefox",
+   "label": "Firefox",
+   "glyph": "mdi_fire.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFC08F",
+    "#C24A12"
+   ],
+   "probe": true,
+   "components": [
+    "org.mozilla.firefox/.App"
+   ]
+  },
+  {
+   "name": "themedicons",
+   "label": "Themed Icons",
+   "glyph": "mdi_palette.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#C6B8FF",
+    "#4A33B8"
+   ],
+   "probe": true,
+   "components": [
+    "rk.android.app.themedicons.vivo/rk.android.app.themedicons.activities.splash.LaunchActivity"
+   ]
+  },
+  {
+   "name": "oneui",
+   "label": "One UI Icons",
+   "glyph": "mdi_shape.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#B7C6E0",
+    "#2F4560"
+   ],
+   "probe": true,
+   "components": [
+    "ru.pt.iconpack.oneui/.activities.MainActivity"
+   ]
+  },
+  {
+   "name": "indriver",
+   "label": "inDriver",
+   "glyph": "mdi_car.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#A6E3B8",
+    "#157A3E"
+   ],
+   "probe": true,
+   "components": [
+    "sinet.startup.inDriver/.ui.splash.SplashActivity"
+   ]
+  },
+  {
+   "name": "auraicons",
+   "label": "Aura Icons",
+   "glyph": "mdi_palette-swatch.svg",
+   "glyphColor": "#FFFFFF",
+   "palette": [
+    "#FFBEDC",
+    "#B02C74"
+   ],
+   "probe": true,
+   "components": [
+    "studio14.application.auraicons/com.one4studio.iconpack.MainActivity"
+   ]
+  }
+ ]
 }
