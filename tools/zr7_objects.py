@@ -483,3 +483,89 @@ def person_waves():
 
 BUILDERS.update({"game": pad, "soundcore": cups, "oneui": loop8,
                  "tvremote": remote_full, "assistant": person_waves})
+
+
+def card_tag():
+    t = "M30,32 L64,32 L84,54 L64,76 L30,76 Z"
+    return [shadow(t), body(t, "#FFFFFF", "#DDE4F1"),
+            flat(circle(40, 54, 5), "#8E9AB2", 0.95)]
+
+
+def shield_check(col):
+    def f():
+        s = "M54,20 L82,32 L82,54 C82,72 68,84 54,90 C40,84 26,72 26,54 L26,32 Z"
+        return [shadow(s), body(s, "#FFFFFF", "#DDE4F0"),
+                flat("M40,54 L50,64 L70,42 L75,48 L50,74 L35,60 Z", col, 0.95)]
+    return f
+
+
+def browser_globe():
+    d = circle(54, 54, 30)
+    return [shadow(d), body(d, "#FFFFFF", "#DCE4F1"),
+            flat(circle(54, 54, 21), "#5C7CF0", 0.0),
+            {"type": "path", "d": circle(54, 54, 21), "fill": "#5C7CF0", "opacity": 0.18},
+            flat(rrect(33, 50, 75, 58, 3), "#5C7CF0", 0.55),
+            flat(rrect(50, 33, 58, 75, 3), "#5C7CF0", 0.45)]
+
+
+def mixer():
+    b = rrect(22, 30, 86, 80, 8)
+    out = [shadow(b), body(b, "#FFFFFF", "#DDE4F1")]
+    for i, x in enumerate((34, 50, 66)):
+        out.append(flat(rrect(x - 2, 38, x + 2, 72, 2), "#8E9AB2", 0.75))
+        out.append(flat(circle(x, 46 + i * 10, 5), "#5C7CF0", 0.95))
+    return out
+
+
+BUILDERS.update({
+    "tagger": card_tag, "fawry": mixer, "kernelsu": shield_check("#F0A020"),
+    "via": browser_globe, "auraicons": palette, "powerampunlock": mixer,
+    "spark": lambda: starburst(6, 8, 30, 6), "shizuku": shield_check("#5C7CF0"),
+})
+
+
+def phone_gear():
+    b = rrect(30, 16, 78, 92, 9)
+    return [shadow(b), body(b, "#FFFFFF", "#DCE4F1"),
+            flat(rrect(36, 26, 72, 62, 3), "#5C7CF0", 0.25),
+            rgrad_layer(circle(54, 72, 11), 54, 72, 11, 50, 68, 14, ["#8E9AB2", "#5C6A82"]),
+            flat(circle(54, 72, 4), "#FFFFFF", 0.9)]
+
+
+def radar():
+    b = circle(54, 54, 30)
+    out = [shadow(b), body(b, "#FFFFFF", "#DDE4F1")]
+    for r in (10, 19, 28):
+        out.append({"type": "path", "d": circle(54, 54, r), "fill": "#5C7CF0", "opacity": 0.0})
+        out.append({"type": "blur", "d": circle(54, 54, r), "fill": "#5C7CF0", "opacity": 0.30,
+                    "sigma": 0.9})
+    out.append(flat(circle(54, 54, 4), "#5C7CF0", 0.95))
+    return out
+
+
+def list_rows():
+    out = []
+    for i in range(4):
+        y = 30 + i * 13
+        out.append(flat(rrect(28, y, 80, y + 8, 3), "#FFFFFF", 0.95 if i % 2 == 0 else 0.7))
+    return [shadow(rrect(24, 24, 84, 84, 8)), body(rrect(24, 24, 84, 84, 8), "#FFFFFF", "#DCE4F1")] + out
+
+
+def folder_pen():
+    back = "M20,34 L46,34 L52,42 L88,42 L88,80 L20,80 Z"
+    front = rrect(18, 44, 90, 84, 7)
+    return [shadow(back), body(back, "#F2B24A", "#C8811A"),
+            shadow(front, 0.26, 2.0, 1.6), body(front, "#FFD06B", "#E09A22"),
+            body("M62,64 L70,58 L78,66 L70,74 Z", "#FFFFFF", "#DCE4F1")]
+
+
+def stack():
+    out = []
+    for i, y in enumerate((26, 36, 46)):
+        out.append(shadow(rrect(30, y, 78, y + 26, 5), 0.22, 1.6, 1.2))
+        out.append(body(rrect(30, y, 78, y + 26, 5), "#FFFFFF", "#DCE4F1"))
+    return out
+
+
+BUILDERS.update({"akbon": phone_gear, "detector": radar, "tra": list_rows,
+                 "mtmanager": folder_pen, "zerolog": stack})
