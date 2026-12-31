@@ -15,5 +15,4 @@
             android:fromDegrees="0" android:toDegrees="360"
             android:pivotX="50%" android:pivotY="50%" />
     </item>
-    <item android:drawable="@drawable/clock_face" />
 </layer-list>
