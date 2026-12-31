@@ -21,6 +21,9 @@ RASTER = (".webp", ".png", ".jpg", ".jpeg", ".gif", ".bmp")
 BUDGET = 200 * 1024          # per-drawable file budget
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACK = os.environ.get("PACK", "zr7pack")
+# a pack built from images has raster foregrounds by design; the size budget, the clock and the
+# calendar assertions and the render sheet all still apply. Never set this to wave a pack through.
+RASTER_OK = os.environ.get("RASTER") == "1"
 SRC_DRAWABLES = os.path.join(ROOT, "app", "src", PACK, "res", "drawable")
 PATH_TOKENS = re.compile(r"[MmLlHhVvCcSsQqTtAaZzEe0-9.,\-\s]+$")
 
@@ -82,6 +85,15 @@ def render_real(name, size):
         if not os.path.exists(tmp_png):
             return None
         return Image.open(tmp_png).convert("RGBA").resize((size, size), Image.LANCZOS)
+
+    # a pack built from images: the tile is one webp/png per icon
+    for ext in (".webp", ".png"):
+        for folder in (SRC_DRAWABLES, os.path.join(os.path.dirname(SRC_DRAWABLES), "drawable-xxxhdpi")):
+            cand = os.path.join(folder, "%s_illustration%s" % (name, ext))
+            if os.path.exists(cand):
+                from PIL import Image
+                im = Image.open(cand).convert("RGBA")
+                return im.resize((size, size), Image.LANCZOS)
 
     # illustrated icons: one composed vector drawable holds the whole tile
     if os.path.exists(os.path.join(SRC_DRAWABLES, "%s_illustration.xml" % name)):
@@ -246,7 +258,11 @@ def main(apk):
             continue
         for _qual, path in table[key]:
             if path.lower().endswith(RASTER):
-                problems.append("raster drawable %s -> %s" % (name, path))
+                if not RASTER_OK:
+                    problems.append("raster drawable %s -> %s" % (name, path))
+                size = z.getinfo(path).file_size
+                if size > BUDGET:
+                    problems.append("oversized drawable %s (%d bytes)" % (name, size))
                 continue
             size = z.getinfo(path).file_size
             if size > BUDGET:
