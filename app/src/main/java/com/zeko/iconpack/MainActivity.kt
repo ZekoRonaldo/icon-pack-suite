@@ -1,154 +1,167 @@
 package com.zeko.iconpack
 
+import android.app.Activity
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.EditText
 import android.widget.ImageView
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
 
 /**
- * Shared pack screen. It exists so the pack is not a black box: it lists what the pack
- * actually contains, lets you search it, and says how to apply it.
+ * Shared pack screen, plain Views on purpose. It exists so the pack is not a black box: it lists
+ * what the pack contains, lets you search it, and says how to apply it. No Compose: the pack
+ * carries no code worth a 20MB dex, and this screen is all it needs.
  */
-class MainActivity : ComponentActivity() {
+class MainActivity : Activity() {
+
+    private lateinit var names: List<String>
+    private lateinit var grid: LinearLayout
+    private lateinit var count: TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val packName = getString(R.string.pack_name)
-        val names = resources.getStringArray(R.array.icon_names).toList()
-        setContent { PackScreen(packName, names) }
-    }
-}
+        names = resources.getStringArray(R.array.icon_names).toList()
 
-private data class IconEntry(val name: String, val label: String, val resId: Int)
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun PackScreen(packName: String, names: List<String>) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val entries = remember(names) {
-        names.map { n ->
-            val id = context.resources.getIdentifier(n, "drawable", context.packageName)
-            IconEntry(n, n.replaceFirstChar { it.uppercase() }, id)
-        }.filter { it.resId != 0 }
-    }
-    var query by remember { mutableStateOf("") }
-    val shown = entries.filter { it.name.contains(query, ignoreCase = true) }
-
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("$packName icons", fontWeight = FontWeight.SemiBold) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
-            )
-        },
-        containerColor = Color.White
-    ) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize()) {
-            Column(
-                Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp)
-            ) {
-                Card(
-                    Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF3F4F8)),
-                    shape = RoundedCornerShape(16.dp)
-                ) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text(string(R.string.apply_title), fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                        Spacer(Modifier.height(6.dp))
-                        Text(string(R.string.apply_steps), fontSize = 14.sp, lineHeight = 20.sp)
-                    }
-                }
-                Card(
-                    Modifier.fillMaxWidth().padding(bottom = 8.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF6E5)),
-                    shape = RoundedCornerShape(16.dp)
-                ) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text(string(R.string.probe_title), fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                        Spacer(Modifier.height(6.dp))
-                        Text(string(R.string.probe_body), fontSize = 14.sp, lineHeight = 20.sp)
-                    }
-                }
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                    placeholder = { Text(string(R.string.search_hint)) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search)
-                )
-                Spacer(Modifier.height(4.dp))
-                Text("${shown.size} of ${entries.size} icons", fontSize = 13.sp, color = Color(0xFF6B7280))
-                Spacer(Modifier.height(8.dp))
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(4),
-                    modifier = Modifier.height(((shown.size + 3) / 4 * 96).dp),
-                    userScrollEnabled = false
-                ) {
-                    items(shown) { entry ->
-                        Column(
-                            Modifier.padding(8.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            AndroidView(
-                                factory = { ctx ->
-                                    ImageView(ctx).apply {
-                                        setImageResource(entry.resId)
-                                        scaleType = ImageView.ScaleType.FIT_CENTER
-                                    }
-                                },
-                                modifier = Modifier.size(60.dp)
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            Text(entry.label, fontSize = 11.sp, textAlign = TextAlign.Center, maxLines = 2)
-                        }
-                    }
-                }
-                Spacer(Modifier.height(16.dp))
-                Card(
-                    Modifier.fillMaxWidth().padding(bottom = 12.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF3F4F8)),
-                    shape = RoundedCornerShape(16.dp)
-                ) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text(string(R.string.licence_title), fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                        Spacer(Modifier.height(6.dp))
-                        Text(string(R.string.licence_body), fontSize = 13.sp, lineHeight = 19.sp)
-                    }
-                }
-                Text(
-                    "No internet permission. No ads. No analytics.",
-                    fontSize = 12.sp,
-                    color = Color(0xFF6B7280),
-                    modifier = Modifier.padding(bottom = 24.dp)
-                )
-            }
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Color.WHITE)
         }
-    }
-}
+        root.addView(title("$packName icons"))
+        root.addView(card(getString(R.string.apply_title), getString(R.string.apply_steps), 0xFFF3F4F8.toInt()))
+        root.addView(card(getString(R.string.probe_title), getString(R.string.probe_body), 0xFFFFF6E5.toInt()))
 
-@Composable
-private fun string(id: Int): String =
-    androidx.compose.ui.platform.LocalContext.current.getString(id)
+        val search = EditText(this).apply {
+            hint = getString(R.string.search_hint)
+            setSingleLine()
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+        }
+        root.addView(search, matchWidth(top = 8, bottom = 8))
+
+        count = TextView(this).apply {
+            setTextColor(0xFF6B7280.toInt())
+            textSize = 13f
+        }
+        root.addView(count, matchWidth(top = 0, bottom = 4))
+
+        grid = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        root.addView(grid, matchWidth(top = 0, bottom = 12))
+
+        root.addView(card(getString(R.string.licence_title), getString(R.string.licence_body), 0xFFF3F4F8.toInt()))
+        root.addView(TextView(this).apply {
+            text = "No internet permission. No ads. No analytics."
+            textSize = 12f
+            setTextColor(0xFF6B7280.toInt())
+            setPadding(0, dp(4), 0, dp(24))
+        }, matchWidth(top = 0, bottom = 0))
+
+        setContentView(ScrollView(this).apply { addView(root) })
+        render(names)
+
+        search.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                val q = s?.toString()?.trim().orEmpty()
+                render(names.filter { it.contains(q, ignoreCase = true) })
+            }
+        })
+    }
+
+    private fun render(shown: List<String>) {
+        grid.removeAllViews()
+        count.text = "${shown.size} of ${names.size} icons"
+        var row: LinearLayout? = null
+        shown.forEachIndexed { i, name ->
+            if (i % 4 == 0) {
+                row = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    layoutParams = LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                    )
+                }
+                grid.addView(row)
+            }
+            row!!.addView(cell(name))
+        }
+        repeat((4 - shown.size % 4) % 4) { row?.addView(spacer()) }
+    }
+
+    private fun cell(name: String): View {
+        val cell = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(6), dp(8), dp(6), dp(8))
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        val id = resources.getIdentifier(name, "drawable", packageName)
+        val icon = ImageView(this).apply {
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            if (id != 0) setImageResource(id)
+        }
+        cell.addView(icon, LinearLayout.LayoutParams(dp(60), dp(60)))
+        cell.addView(TextView(this).apply {
+            text = name.replaceFirstChar { it.uppercase() }
+            textSize = 11f
+            gravity = Gravity.CENTER_HORIZONTAL
+            maxLines = 2
+            setTextColor(0xFF1F2430.toInt())
+        })
+        return cell
+    }
+
+    private fun spacer() = View(this).apply {
+        layoutParams = LinearLayout.LayoutParams(0, 1, 1f)
+    }
+
+    private fun title(text: String) = TextView(this).apply {
+        this.text = text
+        textSize = 20f
+        setTextColor(0xFF111827.toInt())
+        setPadding(0, dp(16), 0, dp(8))
+    }
+
+    private fun card(heading: String, body: String, bg: Int): View {
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = GradientDrawable().apply {
+                setColor(bg)
+                cornerRadius = dp(16).toFloat()
+            }
+            setPadding(dp(16), dp(16), dp(16), dp(16))
+        }
+        box.addView(TextView(this).apply {
+            text = heading
+            textSize = 16f
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setTextColor(0xFF111827.toInt())
+        })
+        box.addView(TextView(this).apply {
+            text = body
+            textSize = 14f
+            setLineSpacing(dp(4).toFloat(), 1f)
+            setTextColor(0xFF374151.toInt())
+            setPadding(0, dp(6), 0, 0)
+        })
+        val lp = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        lp.setMargins(0, dp(8), 0, dp(8))
+        box.layoutParams = lp
+        return box
+    }
+
+    private fun matchWidth(top: Int, bottom: Int) = LinearLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+    ).apply { setMargins(0, dp(top), 0, dp(bottom)) }
+
+    private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
+}

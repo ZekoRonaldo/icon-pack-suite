@@ -1,7 +1,6 @@
 plugins {
     // AGP 9 carries built-in Kotlin support; applying kotlin-android is an error there.
     id("com.android.application")
-    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
@@ -82,7 +81,6 @@ android {
     }
 
     buildFeatures {
-        compose = true
         resValues = true
     }
 
@@ -92,10 +90,38 @@ android {
     }
 }
 
+// ZR7PACK ships no code worth shrinking: resources plus one activity, ~3MB either way.
+// R8 minification pushed this build past the machine's memory and killed the daemon, so it is
+// off for this flavour only. Every other flavour keeps the release build type's R8 settings.
+androidComponents {
+    beforeVariants(selector().withFlavor("style" to "zr7pack")) { builder ->
+        if (!providers.gradleProperty("zr7packMinify").isPresent) {
+            (builder as com.android.build.api.variant.CanMinifyCodeBuilder).isMinifyEnabled = false
+        }
+    }
+}
+
+// The drawables are generated from tools/data/zr7pack.json, and a committed tree can carry stale
+// raster artefacts. Running the generator as part of the build means "gradle assembleZr7packRelease"
+// on its own always produces the vector pack: there is no path left that ships webp illustrations.
+val generateZr7packDrawables = tasks.register<Exec>("generateZr7packDrawables") {
+    group = "build"
+    description = "Regenerate ZR7PACK vector drawables from tools/data/zr7pack.json"
+    workingDir = rootProject.projectDir
+    commandLine("python3", "tools/generate.py", "--pack=zr7pack")
+    inputs.file(rootProject.file("tools/data/zr7pack.json"))
+    inputs.dir(rootProject.file("tools/glyphs"))
+    outputs.dir(rootProject.file("app/src/zr7pack/res/drawable"))
+    outputs.dir(rootProject.file("app/src/zr7pack/res/drawable-xxxhdpi"))
+}
+
+tasks.configureEach {
+    if (name.startsWith("mergeZr7pack") || name == "preZr7packReleaseBuild" || name == "preZr7packDebugBuild") {
+        dependsOn(generateZr7packDrawables)
+    }
+}
+
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2026.08.00"))
-    implementation("androidx.activity:activity-compose:1.13.1")
-    implementation("androidx.compose.foundation:foundation")
-    implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.ui:ui")
+    // No Compose, no AndroidX UI: this pack is resources plus one plain-View activity. Keeping
+    // the dex at a few hundred KB is the difference between a 3MB pack and a 24MB one.
 }
