@@ -20,9 +20,10 @@ import colorsys, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "tools", "data", "zr7pack.json")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+from vector_art import alpha_hex
 
 TARGET = 0.72          # measured median glyph size, used only for the specular placement
-KMAX = 1.0             # scaling broke compositions whose layers carry their own translate
+KMAX = 1.45            # the object is scaled in its own coordinates, so this is safe
 NUM = re.compile(r"-?\d+(?:\.\d+)?")
 
 
@@ -117,26 +118,36 @@ def apply_recipe(icon):
         score = v * max(1.0, (x1 - x0) * (y1 - y0))
         if score > best:
             body, best = L, score
+    tint = from_hsv(*hsv(top)[:2], min(1.0, hsv(top)[2] + 0.10))
     out = [{"type": "bg", "gradient": [top, bottom]},
            # diagonal light in the field's own hue: white would wash the saturation out
            {"type": "gpath", "d": "M0,0 H108 V108 H0 Z",
-            "gradient": [from_hsv(*hsv(top)[:2], min(1.0, hsv(top)[2] + 0.10)) + "26",
-                         "#00" + from_hsv(*hsv(top)[:2], min(1.0, hsv(top)[2] + 0.10))[1:]],
+            # #AARRGGBB, not #RRGGBBAA: Android reads the alpha first, and the wrong order
+            # paints a dark corner instead of a light one
+            "gradient": [alpha_hex(tint, 0x26), alpha_hex(tint, 0x00)],
             "x1": 0, "y1": 0, "x2": 1, "y2": 1, "opacity": 0.85}]
 
+    from path_scale import scale_path, shift_path
     for L in art:
         L2 = dict(L)
-        tf = dict(L2.get("transform") or {})
-        tf["scale"] = round(tf.get("scale", 1) * k, 3)
-        L2["transform"] = tf
+        tf = L2.pop("transform", None) or {}
+        d = L2.get("d")
+        if d:
+            tr = tf.get("translate") or [0, 0]
+            if tr[0] or tr[1]:
+                d = shift_path(d, tr[0], tr[1])
+            d = scale_path(d, k * tf.get("scale", 1))
+            L2["d"] = d
         out.append(L2)
 
     # hard specular on the object's top-left, and a real cast shadow under it
     if body is not None:
         bx0, by0, bx1, by1 = bbox([body])
-        w = (bx1 - bx0) * k
-        cx = 54 + (bx0 - 54) * k + w * 0.26
-        cy = 54 + (by0 - 54) * k + (by1 - by0) * k * 0.26
+        bx0, by0, bx1, by1 = (54 + (bx0 - 54) * k, 54 + (by0 - 54) * k,
+                              54 + (bx1 - 54) * k, 54 + (by1 - 54) * k)
+        w = (bx1 - bx0)
+        cx = bx0 + w * 0.26
+        cy = by0 + (by1 - by0) * 0.26
         out.append({"type": "spec", "cx": round(cx, 1), "cy": round(cy, 1),
                     "rx": round(w * 0.10, 1), "ry": round(w * 0.06, 1),
                     "opacity": 0.55, "sigma": 1.4})
@@ -148,12 +159,16 @@ def apply_recipe(icon):
 def main():
     apply = "--apply" in sys.argv
     data = json.loads(open(DATA).read())
-    import zr7_five
+    import zr7_five, zr7_twelve
     five = {"camera", "settings", "gallery", "phone", "messages"}
+    brand = zr7_twelve.ART
     changed = 0
     for icon in data["icons"]:
         if icon["name"] in five:
             icon["art"] = {"layers": zr7_five.layers(icon["name"])}
+            changed += 1
+        elif icon["name"] in brand:
+            icon["art"] = {"layers": zr7_twelve.layers(icon["name"])}
             changed += 1
         elif icon.get("art"):
             icon["art"] = {"layers": apply_recipe(icon)}
