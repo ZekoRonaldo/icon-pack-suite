@@ -81,17 +81,26 @@ def convert(xml_text, size=96, size2=None):
             attrs.append('fill="%s"' % grad_(grad))
         elif fill:
             c, a = split_colour(fill)
-            attrs.append('fill="%s" fill-opacity="%.3f"' % (c, a))
+            attrs.append('fill="%s"' % c)
+            attrs.append('fill-opacity="%.3f"' % a)
         else:
             attrs.append('fill="none"')
         stroke = el.get(A + "strokeColor")
         if stroke:
             c, a = split_colour(stroke)
-            attrs.append('stroke="%s" stroke-opacity="%.3f" stroke-width="%s"'
-                         % (c, a, el.get(A + "strokeWidth", 1)))
+            attrs.append('stroke="%s"' % c)
+            attrs.append('stroke-opacity="%.3f"' % a)
+            attrs.append('stroke-width="%s"' % el.get(A + "strokeWidth", 1))
         fa = el.get(A + "fillAlpha")
         if fa:
-            attrs.append('fill-opacity="%s"' % fa)
+            # fillAlpha multiplies whatever the fill already carried; never emit a second
+            # fill-opacity attribute, which makes the SVG invalid and the rasteriser refuse it
+            if any(a.startswith("fill-opacity=") for a in attrs):
+                attrs = [a for a in attrs if not a.startswith("fill-opacity=")]
+                c, a0 = split_colour(fill) if fill else ("#000000", 1.0)
+                attrs.append('fill-opacity="%.3f"' % (a0 * float(fa)))
+            else:
+                attrs.append('fill-opacity="%s"' % fa)
         body.append('<path %s%s/>' % (" ".join(attrs), (' transform="%s"' % tf) if tf else ""))
 
     def grad_(g):

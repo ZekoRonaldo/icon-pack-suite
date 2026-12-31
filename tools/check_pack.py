@@ -20,7 +20,8 @@ ANDROID = os.environ.get("ANDROID_HOME") or "/workspace/android-sdk"
 RASTER = (".webp", ".png", ".jpg", ".jpeg", ".gif", ".bmp")
 BUDGET = 200 * 1024          # per-drawable file budget
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC_DRAWABLES = os.path.join(ROOT, "app", "src", "zr7pack", "res", "drawable")
+PACK = os.environ.get("PACK", "zr7pack")
+SRC_DRAWABLES = os.path.join(ROOT, "app", "src", PACK, "res", "drawable")
 PATH_TOKENS = re.compile(r"[MmLlHhVvCcSsQqTtAaZzEe0-9.,\-\s]+$")
 
 
@@ -68,23 +69,36 @@ def render_real(name, size):
     so gradients and strokes behave the way the platform will draw them.
     """
     from PIL import Image
-    src = os.path.join(SRC_DRAWABLES, "%s_illustration.xml" % name)
-    if not os.path.exists(src):
-        cand = os.path.join(SRC_DRAWABLES, "clock_bg.xml") if name == "clock" else None
-        src = cand if cand and os.path.exists(cand) else None
-    if not src:
+
+    def raster(drawable, tag):
+        path = os.path.join(SRC_DRAWABLES, "%s.xml" % drawable)
+        if not os.path.exists(path):
+            return None
+        svg = vec2svg.convert(open(path, encoding="utf-8").read(), size)
+        tmp_svg = "/tmp/check_%s_%s_%d.svg" % (name, tag, size)
+        tmp_png = "/tmp/check_%s_%s_%d.png" % (name, tag, size)
+        open(tmp_svg, "w", encoding="utf-8").write(svg)
+        subprocess.run(["convert", "-background", "none", tmp_svg, tmp_png], capture_output=True)
+        if not os.path.exists(tmp_png):
+            return None
+        return Image.open(tmp_png).convert("RGBA").resize((size, size), Image.LANCZOS)
+
+    # illustrated icons: one composed vector drawable holds the whole tile
+    if os.path.exists(os.path.join(SRC_DRAWABLES, "%s_illustration.xml" % name)):
+        return raster("%s_illustration" % name, "art")
+    # plain vector icons: the field and the glyph are separate drawables, so composite them the
+    # way the adaptive icon does. The clock's foreground is the animated hand layer-list, which
+    # vec2svg cannot flatten, so its dial art is the background and the hands are skipped.
+    bg = raster("%s_bg" % name, "bg")
+    if bg is None:
         return None
-    svg = vec2svg.convert(open(src, encoding="utf-8").read(), size)
-    tmp_svg = "/tmp/check_%s_%d.svg" % (name, size)
-    tmp_png = "/tmp/check_%s_%d.png" % (name, size)
-    open(tmp_svg, "w", encoding="utf-8").write(svg)
-    subprocess.run(["convert", "-background", "none", tmp_svg, tmp_png], capture_output=True)
-    if not os.path.exists(tmp_png):
-        return None
-    return Image.open(tmp_png).convert("RGBA").resize((size, size), Image.LANCZOS)
+    fg = raster("%s_fg" % name, "fg")
+    if fg is not None:
+        bg.alpha_composite(fg)
+    return bg
 
 
-DATA_PATH = os.path.join(ROOT, "tools", "data", "zr7pack.json")
+DATA_PATH = os.path.join(ROOT, "tools", "data", "%s.json" % PACK)
 
 
 def structural_contracts(apk, aapt2, table, clock):
@@ -134,8 +148,10 @@ def structural_contracts(apk, aapt2, table, clock):
                 continue
             items = fgtree.count("E: item")
             rots = fgtree.count("E: rotate")
-            if items != 3 or rots != 3:
-                problems.append("%s foreground has %d layers and %d rotate layers, expected exactly 3 of each"
+            # the launcher animates three rotate layers by index; a static plate alongside them
+            # is legal, which the shipped Orchard clock proves, so require the three hands
+            if items < 3 or rots != 3:
+                problems.append("%s foreground has %d layers and %d rotate layers, expected 3 rotate layers"
                                 % (name, items, rots))
         if icon.get("dynamicCalendar"):
             missing = [d for d in range(1, 32) if "drawable/calendar_%d" % d not in table]
@@ -146,7 +162,7 @@ def structural_contracts(apk, aapt2, table, clock):
 
 
 def field_colours():
-    data = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "zr7pack.json")))
+    data = json.load(open(DATA_PATH))
     return {i["name"]: i["palette"][0] for i in data["icons"]}
 
 
@@ -205,7 +221,7 @@ def render_sheet(apk, table, named):
                 plate.paste(im.convert("RGB"), (0, 0), im.split()[-1])
                 sheet.paste(plate, (x, y))
             d.text((x, y + size + 2), name[:13], fill=(200, 200, 210), font=f)
-        out = os.path.join(root, "pack_render_%d.png" % size)
+        out = os.path.join(root, "%s_render_%d.png" % (PACK, size))
         sheet.save(out)
         sheets.append(out)
     return sheets, problems
@@ -270,8 +286,13 @@ def main(apk):
                     problems.append("clock foreground %s is not a layer-list" % fgname)
                 else:
                     n = fgtree.count("E: item")
+                    rots = fgtree.count("E: rotate")
+                    # the launcher indexes rotate layers 0,1,2 and ignores anything else, so a
+                    # static extra layer is harmless: require the three it animates, not exactly three
                     if n < layers_needed:
                         problems.append("clock foreground has %d layers, launcher needs %d" % (n, layers_needed))
+                    if rots < layers_needed:
+                        problems.append("clock foreground has %d rotate layers, launcher needs %d" % (rots, layers_needed))
 
     # required artefact: render every icon the filter names, at 96 and 192, and put the
     # rendered sheet next to the build. Structure checks cannot see a wrong colour; this can.
