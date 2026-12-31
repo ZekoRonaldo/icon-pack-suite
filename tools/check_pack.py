@@ -84,6 +84,67 @@ def render_real(name, size):
     return Image.open(tmp_png).convert("RGBA").resize((size, size), Image.LANCZOS)
 
 
+DATA_PATH = os.path.join(ROOT, "tools", "data", "zr7pack.json")
+
+
+def structural_contracts(apk, aapt2, table, clock):
+    """The launcher contracts, asserted as static file checks.
+
+    A pack that hands the launcher a clock it cannot count layers on crashes launcher3 in a
+    loop, and a dynamic calendar missing a day drawable does the same for the date. Both are
+    checkable from the built APK without rendering, so they are checked here.
+    """
+    problems = []
+    data = json.load(open(DATA_PATH))
+    idmap = {}
+    res = subprocess.run([aapt2, "dump", "resources", apk], capture_output=True, text=True).stdout
+    for line in res.splitlines():
+        m = re.match(r"\s+resource (0x[0-9a-f]+) (\S+)", line)
+        if m:
+            idmap[m.group(1)] = m.group(2)
+
+    for icon in data["icons"]:
+        name = icon["name"]
+        if icon.get("dynamicClockHands"):
+            if clock is None:
+                problems.append("%s declares animated hands but appfilter has no dynamic-clock" % name)
+                continue
+            if clock.get("drawable") != name:
+                problems.append("dynamic-clock names %s, expected %s" % (clock.get("drawable"), name))
+            idx = [clock.get("hourLayerIndex"), clock.get("minuteLayerIndex"), clock.get("secondLayerIndex")]
+            if [str(i) for i in idx] != ["0", "1", "2"]:
+                problems.append("dynamic-clock indices are %s, expected 0,1,2" % idx)
+            entry = table.get("drawable/%s" % name, [])
+            if not entry:
+                problems.append("clock drawable %s missing" % name)
+                continue
+            tree = xmltree(apk, aapt2, entry[0][1])
+            i = tree.find("E: foreground")
+            fg = re.search(r"=@(0x[0-9a-f]+)", tree[i:]) if i >= 0 else None
+            if not fg:
+                problems.append("%s has no foreground layer" % name)
+                continue
+            fgname = idmap.get(fg.group(1))
+            if fgname not in table:
+                problems.append("%s foreground %s missing" % (name, fgname))
+                continue
+            fgtree = xmltree(apk, aapt2, table[fgname][0][1])
+            if "layer-list" not in fgtree:
+                problems.append("%s foreground is not a layer-list" % name)
+                continue
+            items = fgtree.count("E: item")
+            rots = fgtree.count("E: rotate")
+            if items != 3 or rots != 3:
+                problems.append("%s foreground has %d layers and %d rotate layers, expected exactly 3 of each"
+                                % (name, items, rots))
+        if icon.get("dynamicCalendar"):
+            missing = [d for d in range(1, 32) if "drawable/calendar_%d" % d not in table]
+            if missing:
+                problems.append("%s is a dynamic calendar but day drawables are missing: %s"
+                                % (name, missing[:6]))
+    return problems
+
+
 def field_colours():
     data = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "zr7pack.json")))
     return {i["name"]: i["palette"][0] for i in data["icons"]}
@@ -217,9 +278,17 @@ def main(apk):
     sheet_paths, render_problems = render_sheet(apk, table, named)
     problems += render_problems
 
+    contracts = structural_contracts(apk, aapt2, table, clock)
+    problems += contracts
+
     print("APK: %s" % apk)
     print("appfilter entries: %d, unique drawables: %d" % (len(items), len(named)))
     print("clock: %s" % ("present, layers checked" if clock is not None else "not declared"))
+    data_flags = json.load(open(DATA_PATH))
+    nclock = sum(1 for i in data_flags["icons"] if i.get("dynamicClockHands"))
+    ncal = sum(1 for i in data_flags["icons"] if i.get("dynamicCalendar"))
+    print("launcher contracts: %d animated clock(s) with exactly 3 rotate layers and indices 0,1,2;"
+          " %d dynamic calendar(s) with 31 day drawables" % (nclock, ncal))
     if problems:
         print("FAIL (%d)" % len(problems))
         for p in problems[:20]:
