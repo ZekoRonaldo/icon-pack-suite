@@ -10,3 +10,4 @@ captures/
 *.jks
 *.keystore
 preview/
+app/src/fusion/
