@@ -1,51 +1,38 @@
 #!/usr/bin/env python3
-"""Take the baked rounded corner out of a set of finished tiles.
+"""Fill the baked rounded corner so the launcher's own mask is the only corner he sees.
 
-The images his model produced have their own rounded corner painted in, so the launcher masks
-them a second time and the corner reads as a thin double edge. The fix is not to shrink or crop
-the art: rebuild the field so it fills the square, then put the original glyph back at its own
-size.
+The model's tiles carry their own rounded corner painted in, with fully transparent pixels
+outside it, so the launcher masks them a second time and the corner reads as a thin double edge.
 
-    field   the glyph area is replaced with the field colour interpolated across its own row,
-            then the whole field is scaled by K about its centre, which pushes the painted
-            corner outside the launcher's mask
-    glyph   the original tile is pasted back through a mask of its light ink, so the glyph keeps
-            the size it was drawn at and no ghost of a larger glyph appears behind it
+The first attempt rebuilt the whole field and pasted the glyph back; it worked but left a faint
+halo around the glyph, because the field behind it had been reconstructed and blurred. This one
+touches nothing except the transparent pixels: each is filled with the colour of the nearest
+opaque pixel, so every original pixel of the artwork survives and the join sits exactly where
+the launcher's mask cuts anyway.
 
-K = 1.25 is the smallest factor that clears the corner on all 69 tiles; below that a transparent
-sliver survives at the corners, above it the field zooms for no gain.
+Note the alpha: the glyph is drawn at 245, not 255, so "opaque" has to mean alpha > 200 or the
+fill eats the glyph.
+
+    python3 tools/fusion_corner.py <dir> [<out-dir>]
 """
-import glob, os, subprocess, sys
-from PIL import Image, ImageFilter
+import glob, os, sys
 import numpy as np
+from PIL import Image
+from scipy import ndimage
 
-K = 1.25
 
-
-def fix(path, k=K):
-    orig = Image.open(path).convert("RGBA")
-    a = np.asarray(orig).astype(int)
-    rgb, alpha = a[..., :3], a[..., 3]
-    mx, mn = rgb.max(axis=2), rgb.min(axis=2)
-    ink = (mx > 210) & ((mx - mn) < 40) & (alpha > 60)
-    mask = Image.fromarray((ink * 255).astype("uint8")).filter(
-        ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(2))
-
-    field = a.copy()
-    h, w = ink.shape
-    xs = np.arange(w)
-    for y in range(h):
-        left, right = rgb[y, :6].mean(axis=0), rgb[y, -6:].mean(axis=0)
-        line = (left[None, :] * (w - 1 - xs)[:, None] + right[None, :] * xs[:, None]) / (w - 1)
-        field[y][ink[y], :3] = line[ink[y]]
-    fi = Image.fromarray(field.astype("uint8"), "RGBA").filter(ImageFilter.GaussianBlur(3))
-    fi.save("/tmp/_field.png")
-    subprocess.run(["convert", "/tmp/_field.png", "-resize", "%d%%" % round(k * 100),
-                    "-gravity", "center", "-crop", "%dx%d+0+0" % (w, h), "+repage",
-                    "/tmp/_bg.png"], check=True, capture_output=True)
-    bg = Image.open("/tmp/_bg.png").convert("RGBA")
-    bg.paste(orig, (0, 0), mask)
-    return bg
+def repair(path):
+    im = Image.open(path).convert("RGBA")
+    a = np.asarray(im).astype(np.uint8).copy()
+    alpha = a[..., 3]
+    hole = alpha == 0
+    if not hole.any():
+        return Image.fromarray(a, "RGBA")
+    idx = ndimage.distance_transform_edt(hole, return_distances=False, return_indices=True)
+    sy, sx = idx[0], idx[1]
+    ys, xs = np.where(hole)
+    a[ys, xs] = a[sy[ys, xs], sx[ys, xs]]
+    return Image.fromarray(a, "RGBA")
 
 
 def main():
@@ -53,8 +40,8 @@ def main():
     out = sys.argv[2] if len(sys.argv) > 2 else src
     files = sorted(glob.glob(os.path.join(src, "*.png")))
     for p in files:
-        fix(p).save(os.path.join(out, os.path.basename(p)))
-    print("fixed %d tiles at k=%.2f" % (len(files), K))
+        repair(p).save(os.path.join(out, os.path.basename(p)))
+    print("filled the corner on %d tiles, artwork untouched" % len(files))
 
 
 if __name__ == "__main__":
