@@ -27,6 +27,9 @@ DOCS = os.path.join(ROOT, "docs")
 CANVAS = 108
 SAFE = 66
 GLYPH_SIZE = 58
+# the ink, not the 24-unit box, lands on this fraction of the tile. The adaptive safe zone is
+# 72 of 108 (0.667), so anything larger is clipped by a round mask.
+INK_TARGET = 0.67
 
 errors = []
 
@@ -48,6 +51,21 @@ def write(path, text):
 
 UNSUPPORTED = ["<circle", "<rect", "<ellipse", "<line", "<polygon", "<polyline",
                "<g", "<use", "<text", "transform=", "linearGradient", "radialGradient", "<image"]
+
+
+_INK_CACHE = None
+
+
+def ink_box(icon):
+    """Cached ink bounds for this icon's glyph, measured once by tools/ink.py."""
+    global _INK_CACHE
+    import ink
+    if _INK_CACHE is None:
+        _INK_CACHE = ink.load_cache()
+    g = icon.get("glyph")
+    if not g:
+        return None
+    return _INK_CACHE.get(g)
 
 
 def glyph_path_data(svg_path):
@@ -239,10 +257,22 @@ def rasterise(svg_path, out_webp):
     if proc.returncode != 0 or not os.path.exists(out_webp) or os.path.getsize(out_webp) < 512:
         fail("rasterise failed for %s: %s" % (os.path.basename(svg_path), proc.stderr.strip()[:200]))
 
-def scaled_glyph(d, color, size=GLYPH_SIZE, alpha=None, glass=None, glass_color="#FFFFFF"):
-    """Glyph on a translucent glass disc: two layers, which is what gives the set depth."""
-    scale = size / 24.0
-    tx = (CANVAS - size) / 2.0
+def scaled_glyph(d, color, size=GLYPH_SIZE, alpha=None, glass=None, glass_color="#FFFFFF", ink=None):
+    """Glyph on a translucent glass disc: two layers, which is what gives the set depth.
+
+    Sized by the glyph's ink, not by its 24-unit box: most glyphs leave padding inside the box,
+    so scaling the box put the ink at whatever fraction the source happened to have (0.46 on
+    average, against a 0.67 target). ink is [x0,y0,x1,y1] in glyph units, from tools/ink.py.
+    """
+    if ink:
+        span = max(ink[2] - ink[0], ink[3] - ink[1]) or 24.0
+        scale = (INK_TARGET * CANVAS) / span
+        icx, icy = (ink[0] + ink[2]) / 2.0, (ink[1] + ink[3]) / 2.0
+        tx = CANVAS / 2.0 - icx * scale
+        ty = CANVAS / 2.0 - icy * scale
+    else:
+        scale = size / 24.0
+        tx = ty = (CANVAS - size) / 2.0
     glass_layer = ""
     if glass:
         glass_layer = (' <path android:pathData="%s" android:fillColor="%s"'
@@ -256,7 +286,7 @@ def scaled_glyph(d, color, size=GLYPH_SIZE, alpha=None, glass=None, glass_color=
              ' <path android:pathData="%s" android:fillColor="%s"%s />'
              ' </group> </vector>')
     fill_alpha = ' android:fillAlpha="%s"' % alpha if alpha is not None else ""
-    return inner % (CANVAS, CANVAS, CANVAS, CANVAS, glass_layer, scale, scale, tx, tx, d, color, fill_alpha)
+    return inner % (CANVAS, CANVAS, CANVAS, CANVAS, glass_layer, scale, scale, tx, ty, d, color, fill_alpha)
 
 
 # --- numerals for the dynamic calendar test -------------------------------------------------
@@ -408,7 +438,9 @@ def main():
     drawable_dir = os.path.join(RES, "drawable")
     for stale in os.listdir(drawable_dir) if os.path.isdir(drawable_dir) else []:
         if stale.endswith(".xml"):
-            os.remove(os.path.join(drawable_dir, stale))
+            victim = os.path.join(drawable_dir, stale)
+            if os.path.exists(victim):
+                os.remove(victim)
 
     shipped = []
     rows = []
@@ -453,7 +485,7 @@ def main():
                  ("clock_second", "0", "360")], None if icon.get("art") else "clock_face"))
         else:
             write(os.path.join(drawable_dir, "%s_fg.xml" % name),
-                  scaled_glyph(d, icon["glyphColor"], size=gsize,
+                  scaled_glyph(d, icon["glyphColor"], size=gsize, ink=ink_box(icon),
                                glass=icon.get("glassAlpha", "0.14"),
                                glass_color=icon.get("glassColor", "#FFFFFF")))
         if icon.get("art"):
@@ -474,7 +506,7 @@ def main():
             else:
                 rasterise(svg_path, os.path.join(RES, "drawable-xxxhdpi", "%s_illustration.webp" % name))
         write(os.path.join(drawable_dir, "%s_mono.xml" % name),
-              scaled_glyph(d, "#000000"))
+              scaled_glyph(d, "#000000", ink=ink_box(icon)))
         if icon.get("probe"):
             fg = "%s_illustration" % name if (icon.get("art") and name != "clock") else "%s_fg" % name
             write(os.path.join(drawable_dir, "%s.xml" % name), adaptive("%s_bg" % name, fg, "%s_mono" % name))

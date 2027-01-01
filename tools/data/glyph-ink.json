@@ -1,0 +1,416 @@
+{
+ "calendar.svg": [
+  3.0,
+  1.0,
+  21.0,
+  21.0
+ ],
+ "camera.svg": [
+  2.0,
+  2.0,
+  22.0,
+  20.0
+ ],
+ "chat.svg": [
+  2.0,
+  2.0,
+  22.0,
+  22.0
+ ],
+ "clock.svg": [
+  2.0,
+  2.0,
+  22.0,
+  22.0
+ ],
+ "mdi_account-circle.svg": [
+  2.0,
+  2.0,
+  22.0,
+  22.0
+ ],
+ "mdi_account-multiple.svg": [
+  2.0,
+  4.0,
+  22.0,
+  19.0
+ ],
+ "mdi_account-tie-voice.svg": [
+  0.9,
+  1.0,
+  23.0,
+  22.0
+ ],
+ "mdi_asterisk.svg": [
+  3.0,
+  3.0,
+  21.0,
+  21.0
+ ],
+ "mdi_backup-restore.svg": [
+  0.0,
+  3.0,
+  21.0,
+  21.0
+ ],
+ "mdi_brain.svg": [
+  1.6,
+  1.8,
+  22.1,
+  21.2
+ ],
+ "mdi_calculator.svg": [
+  5.0,
+  2.0,
+  19.0,
+  22.0
+ ],
+ "mdi_camera-iris.svg": [
+  2.0,
+  2.0,
+  22.0,
+  22.0
+ ],
+ "mdi_car.svg": [
+  3.0,
+  5.0,
+  21.0,
+  21.0
+ ],
+ "mdi_cart.svg": [
+  1.0,
+  2.0,
+  21.0,
+  22.0
+ ],
+ "mdi_cellphone-cog.svg": [
+  1.0,
+  1.0,
+  19.0,
+  23.0
+ ],
+ "mdi_chat-processing.svg": [
+  2.0,
+  3.0,
+  22.0,
+  21.0
+ ],
+ "mdi_check-decagram.svg": [
+  1.0,
+  1.5,
+  23.0,
+  22.5
+ ],
+ "mdi_cloud.svg": [
+  1.0,
+  4.0,
+  23.0,
+  20.0
+ ],
+ "mdi_compass.svg": [
+  2.0,
+  2.0,
+  22.0,
+  22.0
+ ],
+ "mdi_creation.svg": [
+  1.0,
+  1.0,
+  23.0,
+  23.0
+ ],
+ "mdi_cube-outline.svg": [
+  3.0,
+  2.0,
+  21.0,
+  22.0
+ ],
+ "mdi_download.svg": [
+  5.0,
+  3.0,
+  19.0,
+  20.0
+ ],
+ "mdi_email-fast.svg": [
+  0.0,
+  5.5,
+  24.0,
+  18.5
+ ],
+ "mdi_email.svg": [
+  2.0,
+  4.0,
+  22.0,
+  20.0
+ ],
+ "mdi_engine.svg": [
+  1.0,
+  4.0,
+  23.0,
+  20.0
+ ],
+ "mdi_equalizer.svg": [
+  4.0,
+  4.0,
+  20.0,
+  20.0
+ ],
+ "mdi_file-document-edit.svg": [
+  4.0,
+  2.0,
+  22.0,
+  23.0
+ ],
+ "mdi_fire.svg": [
+  4.9,
+  3.0,
+  19.0,
+  21.0
+ ],
+ "mdi_folder-edit.svg": [
+  2.0,
+  4.0,
+  23.0,
+  22.0
+ ],
+ "mdi_folder-multiple.svg": [
+  0.0,
+  2.0,
+  24.0,
+  22.0
+ ],
+ "mdi_folder.svg": [
+  2.0,
+  4.0,
+  22.0,
+  20.0
+ ],
+ "mdi_gamepad-variant.svg": [
+  1.0,
+  6.0,
+  23.0,
+  18.0
+ ],
+ "mdi_google-play.svg": [
+  3.0,
+  2.1,
+  20.8,
+  21.9
+ ],
+ "mdi_headphones.svg": [
+  3.0,
+  1.0,
+  21.0,
+  20.0
+ ],
+ "mdi_image-multiple.svg": [
+  2.0,
+  2.0,
+  22.0,
+  22.0
+ ],
+ "mdi_key.svg": [
+  1.0,
+  6.0,
+  23.0,
+  18.0
+ ],
+ "mdi_keyboard.svg": [
+  2.0,
+  5.0,
+  22.0,
+  19.0
+ ],
+ "mdi_magnify.svg": [
+  3.0,
+  3.0,
+  20.5,
+  20.5
+ ],
+ "mdi_microphone.svg": [
+  5.0,
+  2.0,
+  19.0,
+  21.0
+ ],
+ "mdi_music-box.svg": [
+  3.0,
+  3.0,
+  21.0,
+  21.0
+ ],
+ "mdi_music-note.svg": [
+  6.0,
+  3.0,
+  18.0,
+  21.0
+ ],
+ "mdi_note-text.svg": [
+  3.0,
+  3.0,
+  21.0,
+  21.0
+ ],
+ "mdi_palette-swatch.svg": [
+  1.2,
+  2.7,
+  22.2,
+  21.8
+ ],
+ "mdi_palette.svg": [
+  3.0,
+  3.0,
+  21.0,
+  21.0
+ ],
+ "mdi_phone-check.svg": [
+  3.0,
+  3.0,
+  21.8,
+  21.0
+ ],
+ "mdi_phone.svg": [
+  3.0,
+  3.0,
+  21.0,
+  21.0
+ ],
+ "mdi_play-box.svg": [
+  3.0,
+  3.0,
+  21.0,
+  21.0
+ ],
+ "mdi_play-circle.svg": [
+  2.0,
+  2.0,
+  22.0,
+  22.0
+ ],
+ "mdi_play.svg": [
+  8.0,
+  5.1,
+  19.0,
+  19.2
+ ],
+ "mdi_radar.svg": [
+  2.0,
+  2.0,
+  22.0,
+  22.0
+ ],
+ "mdi_receipt-text.svg": [
+  3.0,
+  2.0,
+  21.0,
+  22.0
+ ],
+ "mdi_remote.svg": [
+  4.2,
+  0.0,
+  19.8,
+  23.0
+ ],
+ "mdi_robot-outline.svg": [
+  1.0,
+  2.0,
+  23.0,
+  22.0
+ ],
+ "mdi_scoreboard.svg": [
+  1.0,
+  3.0,
+  23.0,
+  21.0
+ ],
+ "mdi_send.svg": [
+  2.0,
+  3.0,
+  23.0,
+  21.0
+ ],
+ "mdi_shape.svg": [
+  3.0,
+  2.0,
+  22.0,
+  22.0
+ ],
+ "mdi_shield-bug.svg": [
+  3.0,
+  1.0,
+  21.0,
+  23.0
+ ],
+ "mdi_shield-check.svg": [
+  3.0,
+  1.0,
+  21.0,
+  23.0
+ ],
+ "mdi_shield-crown.svg": [
+  3.0,
+  1.0,
+  21.0,
+  23.0
+ ],
+ "mdi_sim.svg": [
+  4.0,
+  2.0,
+  20.0,
+  22.0
+ ],
+ "mdi_surround-sound.svg": [
+  2.0,
+  4.0,
+  22.0,
+  20.0
+ ],
+ "mdi_tag.svg": [
+  2.0,
+  2.0,
+  22.0,
+  22.0
+ ],
+ "mdi_translate.svg": [
+  1.0,
+  2.0,
+  23.0,
+  22.0
+ ],
+ "mdi_video.svg": [
+  3.0,
+  6.0,
+  21.0,
+  18.0
+ ],
+ "mdi_wallet.svg": [
+  3.0,
+  3.0,
+  22.0,
+  21.0
+ ],
+ "mdi_web.svg": [
+  2.0,
+  2.0,
+  22.0,
+  22.0
+ ],
+ "orchard_whatsapp.svg": [
+  2.0,
+  3.0,
+  22.0,
+  21.0
+ ],
+ "settings.svg": [
+  2.2,
+  2.0,
+  21.8,
+  22.0
+ ],
+ "terminal.svg": [
+  2.0,
+  3.0,
+  22.0,
+  21.0
+ ]
+}
