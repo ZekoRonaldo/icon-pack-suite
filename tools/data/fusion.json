@@ -1,0 +1,688 @@
+{
+ "pack": "fusion",
+ "note": "Fusion Icons: raster pack built from the images Zeko's model generated",
+ "coverage": "full",
+ "vectorArt": false,
+ "icons": [
+  {
+   "name": "ic_bin_mt_plus",
+   "label": "ic_bin_mt_plus",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_co_instinct_mobile",
+   "label": "ic_co_instinct_mobile",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_akbon_miui",
+   "label": "ic_com_akbon_miui",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_amazon_mshop_android_shopping",
+   "label": "ic_com_amazon_mshop_android_shopping",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_android_axion_sandbox",
+   "label": "ic_com_android_axion_sandbox",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_android_camera",
+   "label": "ic_com_android_camera",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_android_contacts",
+   "label": "ic_com_android_contacts",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_android_dialer",
+   "label": "ic_com_android_dialer",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_android_gallery3d",
+   "label": "ic_com_android_gallery3d",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_android_messaging",
+   "label": "ic_com_android_messaging",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_android_settings",
+   "label": "ic_com_android_settings",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_android_stk",
+   "label": "ic_com_android_stk",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_android_vending",
+   "label": "ic_com_android_vending",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_anthropic_claude",
+   "label": "ic_com_anthropic_claude",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_arundharamods_detector",
+   "label": "ic_com_arundharamods_detector",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_azure_authenticator",
+   "label": "ic_com_azure_authenticator",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_brave_browser",
+   "label": "ic_com_brave_browser",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_camelgames_superking",
+   "label": "ic_com_camelgames_superking",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_example_notely",
+   "label": "ic_com_example_notely",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_facebook_katana",
+   "label": "ic_com_facebook_katana",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_fakhrads_zeroengine",
+   "label": "ic_com_fakhrads_zeroengine",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_fawry_myfawry",
+   "label": "ic_com_fawry_myfawry",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_fillobotto_mp3tagger",
+   "label": "ic_com_fillobotto_mp3tagger",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_google_android_apps_authenticator2",
+   "label": "ic_com_google_android_apps_authenticator2",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_google_android_apps_bard",
+   "label": "ic_com_google_android_apps_bard",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_google_android_apps_docs",
+   "label": "ic_com_google_android_apps_docs",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_google_android_apps_nbu_files",
+   "label": "ic_com_google_android_apps_nbu_files",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_google_android_apps_safetyhub",
+   "label": "ic_com_google_android_apps_safetyhub",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_google_android_apps_translate",
+   "label": "ic_com_google_android_apps_translate",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_google_android_apps_youtube_music",
+   "label": "ic_com_google_android_apps_youtube_music",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_google_android_calculator",
+   "label": "ic_com_google_android_calculator",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_google_android_calendar",
+   "label": "ic_com_google_android_calendar",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_google_android_contacts",
+   "label": "ic_com_google_android_contacts",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_google_android_gm",
+   "label": "ic_com_google_android_gm",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_google_android_googlequicksearchbox",
+   "label": "ic_com_google_android_googlequicksearchbox",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_google_android_youtube",
+   "label": "ic_com_google_android_youtube",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_ime_android",
+   "label": "ic_com_ime_android",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_instagram_android",
+   "label": "ic_com_instagram_android",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_karaokesync_app",
+   "label": "ic_com_karaokesync_app",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_maxmpz_audioplayer",
+   "label": "ic_com_maxmpz_audioplayer",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_maxmpz_audioplayer_unlock",
+   "label": "ic_com_maxmpz_audioplayer_unlock",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_mixplorer",
+   "label": "ic_com_mixplorer",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_mobiways_assistant",
+   "label": "ic_com_mobiways_assistant",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_oceanwing_soundcore",
+   "label": "ic_com_oceanwing_soundcore",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_openai_chatgpt",
+   "label": "ic_com_openai_chatgpt",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_personal_samsungirremote",
+   "label": "ic_com_personal_samsungirremote",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_readdle_spark",
+   "label": "ic_com_readdle_spark",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_rifsxd_ksunext",
+   "label": "ic_com_rifsxd_ksunext",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_scores365",
+   "label": "ic_com_scores365",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_seven_play7_debug",
+   "label": "ic_com_seven_play7_debug",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_termux",
+   "label": "ic_com_termux",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_touchtype_swiftkey",
+   "label": "ic_com_touchtype_swiftkey",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_truecaller",
+   "label": "ic_com_truecaller",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_whatsapp",
+   "label": "ic_com_whatsapp",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_com_zhiliaoapp_musically_go",
+   "label": "ic_com_zhiliaoapp_musically_go",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_eg_gov_tra",
+   "label": "ic_eg_gov_tra",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_gr_nikolasspyr_integritycheck",
+   "label": "ic_gr_nikolasspyr_integritycheck",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_idm_internet_download_manager_plus",
+   "label": "ic_idm_internet_download_manager_plus",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_mark_via_gp",
+   "label": "ic_mark_via_gp",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_moe_shizuku_privileged_api",
+   "label": "ic_moe_shizuku_privileged_api",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_org_lunaris_dolby",
+   "label": "ic_org_lunaris_dolby",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_org_mozilla_firefox",
+   "label": "ic_org_mozilla_firefox",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_org_swiftapps_swiftbackup",
+   "label": "ic_org_swiftapps_swiftbackup",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_org_zeroone_zerolog",
+   "label": "ic_org_zeroone_zerolog",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_rk_android_app_themedicons_vivo",
+   "label": "ic_rk_android_app_themedicons_vivo",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_ru_pt_iconpack_oneui",
+   "label": "ic_ru_pt_iconpack_oneui",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_sinet_startup_indriver",
+   "label": "ic_sinet_startup_indriver",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  },
+  {
+   "name": "ic_studio14_application_auraicons",
+   "label": "ic_studio14_application_auraicons",
+   "glyph": null,
+   "components": [],
+   "palette": [
+    "#888888",
+    "#444444"
+   ]
+  }
+ ]
+}
